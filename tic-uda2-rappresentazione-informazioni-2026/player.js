@@ -294,8 +294,10 @@ for(const host of document.querySelectorAll('div[data-accortic-miniapp="v1"]')){
     host.textContent='Miniapp da configurare. Apri la slide nell’editor.';
     continue;
   }
-  const expand=document.createElement('button');expand.type='button';expand.className='miniapp-expand-button';
-  expand.textContent='Espandi per LIM';expand.title='Espandi per LIM';expand.setAttribute('aria-label','Espandi '+title+' per LIM');
+  const bar=document.createElement('div');bar.className='miniapp-bar';
+  const caption=document.createElement('strong');caption.textContent=title;
+  const expand=document.createElement('button');expand.type='button';expand.textContent='Espandi per LIM';expand.setAttribute('aria-label','Espandi '+title+' per LIM');
+  bar.append(caption,expand);
   const viewport=document.createElement('div');viewport.className='miniapp-viewport';
   if(/\/miniapp\/ms-dos\//.test(new URL(url).pathname))viewport.classList.add('miniapp-terminal');
   const frame=document.createElement('iframe');
@@ -303,7 +305,7 @@ for(const host of document.querySelectorAll('div[data-accortic-miniapp="v1"]')){
   frame.setAttribute('referrerpolicy','no-referrer');
   frame.setAttribute('loading','eager');
   viewport.append(frame);
-  host.replaceChildren(expand,viewport);
+  host.replaceChildren(bar,viewport);
   const slide=host.closest('section.slide');
   if(!slide?.hidden)frame.src=url;
   else{
@@ -333,7 +335,7 @@ for(const host of document.querySelectorAll('div[data-accortic-miniapp="v1"]')){
     host.classList.remove('miniapp-expanded');
     host.removeAttribute('role');host.removeAttribute('aria-modal');
     document.body.classList.remove('miniapp-open');
-    expand.textContent='Espandi per LIM';expand.title='Espandi per LIM';expand.setAttribute('aria-label','Espandi '+title+' per LIM');
+    expand.textContent='Espandi per LIM';expand.setAttribute('aria-label','Espandi '+title+' per LIM');
     openMiniapp=null;dispatchEvent(new Event('resize'));scrollTo({top:previousScroll,behavior:'instant'});
     (previouslyFocused||expand).focus({preventScroll:true});
   };
@@ -345,7 +347,7 @@ for(const host of document.querySelectorAll('div[data-accortic-miniapp="v1"]')){
     openMiniapp=host;host.classList.add('miniapp-expanded');
     host.setAttribute('role','dialog');host.setAttribute('aria-modal','true');
     document.body.classList.add('miniapp-open');
-    expand.textContent='Torna alla slide';expand.title='Torna alla slide';expand.setAttribute('aria-label','Torna alla slide da '+title);
+    expand.textContent='Torna alla slide';expand.setAttribute('aria-label','Torna alla slide da '+title);
     requestAnimationFrame(focusMiniapp);
   };
   expand.addEventListener('click',toggle);
