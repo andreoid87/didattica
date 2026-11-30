@@ -20,3 +20,7 @@ for(const id of ['char','dec','hex']){const el=$(id);el.addEventListener('focus'
 for(const b of document.querySelectorAll('[data-step]'))b.addEventListener('click',()=>set(value+Number(b.dataset.step)));
 $('controls').addEventListener('click',()=>{showControls=!showControls;$('controls').setAttribute('aria-pressed',String(showControls));$('controls').textContent=showControls?'Caratteri stampabili':'Codici di controllo';drawMap();});
 $('start').addEventListener('click',openLab);$('back').addEventListener('click',openMap);$('reset').addEventListener('click',()=>set(65));drawMap();render();
+if(window.parent!==window){
+  document.documentElement.classList.add('is-embedded');
+  document.querySelector('#labView footer').prepend($('back'));
+}
