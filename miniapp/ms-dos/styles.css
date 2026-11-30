@@ -23,3 +23,9 @@ body{overflow:hidden;background:#000}
 @media(max-width:590px){.terminal{font-size:clamp(13px,3.7vw,19px)}.tools{gap:4px;padding:5px}.tools button{flex:0 0 auto;padding:8px 10px;min-width:44px;min-height:44px}.tools .reset{margin-left:0}}
 @media(max-height:430px){.terminal{padding:8px}.tools{padding:4px}.tools button{min-height:38px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Compact terminal inside a slide. The command line remains interactive. */
+@media(max-height:150px){
+  .terminal{font-size:13px;padding:6px 8px}
+  .line.notice,.line.instruction,.tools{display:none}
+}

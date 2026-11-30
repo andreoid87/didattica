@@ -118,10 +118,4 @@ body.miniapp-open .viewport,body.miniapp-open .surface{overflow:visible!importan
 body.single header,body.single .player-controls{display:none!important}
 body.single main{padding:0}
 
-/* A slide's tiny Miniapp object is only a launcher, never a 250px DOS screen. */
-.miniapp-preview{height:100%;display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:12px;color:#245465;font:600 16px/1.35 Arial,Helvetica,sans-serif}
-.miniapp-preview[hidden],.miniapp-viewport iframe[hidden]{display:none!important}
-.miniapp-expanded .miniapp-preview{display:none!important}
-.miniapp-expanded .miniapp-viewport{min-height:0}
-@media(max-width:600px){.miniapp-preview{font-size:13px;padding:8px}}
+.miniapp-terminal,.miniapp-terminal iframe{background:#000}

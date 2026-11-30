@@ -104,6 +104,6 @@
   }
   banner();
   updatePrompt();
-  // After opening the Miniapp, typing starts immediately without clicking a tiny input.
-  requestAnimationFrame(focusInput);
+  // An inline terminal must not steal keyboard focus from the slide reader.
+  if(window.parent===window)requestAnimationFrame(focusInput);
 })();
