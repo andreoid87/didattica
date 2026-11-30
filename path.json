@@ -94,6 +94,12 @@
       "unit": "software-informazioni",
       "title": "Bitmap e vettoriale",
       "description": "Confronta forme geometriche, risoluzione e zoom"
+    },
+    {
+      "id": "suono",
+      "unit": "software-informazioni",
+      "title": "Il suono",
+      "description": "Esplora timbro, ampiezza e frequenza"
     }
   ]
 }
