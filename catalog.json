@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "materials": [
     {
+      "id": "tic-uda2-rappresentazione-informazioni-2026",
+      "title": "Come il computer rappresenta le informazioni",
+      "description": "Presentazione didattica · Informatica"
+    },
+    {
       "id": "interno-pc",
       "title": "Interno del PC: CPU, memorie e motherboard",
       "description": "Presentazione didattica · Informatica"
