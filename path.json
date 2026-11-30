@@ -82,6 +82,12 @@
       "unit": "software-informazioni",
       "title": "MS-DOS",
       "description": "Interfaccia a riga di comando"
+    },
+    {
+      "id": "bitmap-vettoriale",
+      "unit": "software-informazioni",
+      "title": "Bitmap e vettoriale",
+      "description": "Confronta forme geometriche, risoluzione e zoom"
     }
   ]
 }
