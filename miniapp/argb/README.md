@@ -1,0 +1,2 @@
+# Laboratorio ARGB
+Grafica originale disegnata in Canvas. Tre viste: sfondo, livello con alpha, composizione source-over. A, R, G e B regolabili da 0 a 255. La scacchiera è solo un'indicazione visiva di trasparenza, non parte del livello. I 32 bit descrivono quattro canali da 8 bit; PNG usa RGBA per truecolor con alpha, non l'ordine ARGB dei valori in memoria. Nessun dato, rete o dipendenza esterna.
