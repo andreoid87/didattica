@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Bitmap e vettoriale</title><link rel="stylesheet" href="./styles.css"><script src="./app.js" defer></script></head><body>
+<main><div class="top">
+<label>Forma <select id="shape"><option value="circle">Cerchio</option><option value="rect">Rettangolo</option><option value="triangle">Triangolo</option><option value="line">Linea</option></select></label>
+<label>Risoluzione <select id="resolution"><option value="16">16 × 16</option><option value="32">32 × 32</option><option value="64">64 × 64</option></select></label>
+<label>Zoom <select id="zoom"><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option><option value="8">800%</option></select></label>
+<label>Colore <input id="color" type="color" value="#007b8d"></label>
+<label class="grid-control"><input id="grid" type="checkbox" checked> Griglia</label><button id="reset" type="button" aria-label="Ripristina simulatore" title="Ripristina">↺</button></div>
+<div class="comparison">
+<section><h2>BITMAP <small id="rasterInfo"></small></h2><div class="stage"><div id="rasterLayer"><canvas id="raster" width="16" height="16" aria-label="Forma rasterizzata"></canvas><div id="pixelGrid" aria-hidden="true"></div></div></div><p id="rasterData">256 pixel · foto, screenshot</p></section>
+<section><h2>VETTORIALE <small>Forme geometriche</small></h2><div class="stage"><svg id="vector" viewBox="0 0 100 100" role="img" aria-label="Forma vettoriale"><g id="geometry"></g></svg></div><p id="vectorData" aria-live="polite"></p></section>
+</div><div class="controls"><label>Dimensione <output id="sizeValue"></output><input id="size" type="range" min="10" max="90" value="48"></label><label>Posizione X <output id="xValue"></output><input id="x" type="range" min="0" max="100" value="50"></label><label>Posizione Y <output id="yValue"></output><input id="y" type="range" min="0" max="100" value="50"></label><label>Rotazione <output id="angleValue"></output><input id="angle" type="range" min="0" max="360" value="0" step="5"></label></div></main></body></html>
