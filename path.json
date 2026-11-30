@@ -84,6 +84,12 @@
       "description": "Interfaccia a riga di comando"
     },
     {
+      "id": "dimensione-immagine",
+      "unit": "software-informazioni",
+      "title": "Dimensione di un’immagine",
+      "description": "Disegna pixel e calcola lo spazio non compresso"
+    },
+    {
       "id": "bitmap-vettoriale",
       "unit": "software-informazioni",
       "title": "Bitmap e vettoriale",
