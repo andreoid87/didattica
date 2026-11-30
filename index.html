@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Materiali didattici di Andrea Accordino: presentazioni e attività interattive per il percorso TIC.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="theme-color" content="#f8f6ef">
   <title>Didattica · Andrea Accordino</title>
-  <link rel="stylesheet" href="/home.css?v=2">
-  <script src="/home.js?v=2" defer></script>
+  <link rel="stylesheet" href="/home.css?v=3">
+  <script src="/home.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#percorso">Vai al percorso</a>
@@ -21,17 +21,11 @@
   </header>
   <main class="shell">
     <section id="percorso" class="path" aria-labelledby="path-title">
-      <div class="path-heading"><div><p class="eyebrow">Tecnologie informatiche · TIC</p><h1 id="path-title">Percorso didattico</h1><p class="intro">Sette unità, presentazioni e attività interattive.</p></div><div class="search-wrap"><label for="search">Cerca nei materiali</label><input id="search" type="search" placeholder="Es. sistemi operativi" autocomplete="off" disabled></div></div>
+      <div class="path-heading"><div><p class="eyebrow">Tecnologie informatiche · TIC</p><h1 id="path-title">Percorso didattico</h1><p class="intro">Lezioni per preparare le verifiche e laboratori per sperimentare.</p></div><div class="search-wrap"><label for="search">Cerca nei materiali</label><input id="search" type="search" placeholder="Es. sistemi operativi" autocomplete="off" disabled></div></div>
       <p class="catalog-status" id="catalog-status" role="status" aria-live="polite">Caricamento dei materiali pubblicati…</p>
       <button type="button" id="retry" hidden>Riprova</button>
       <div id="units" class="units"></div>
-      <div id="unit-content" class="unit-content" hidden></div>
       <noscript><p>Attiva JavaScript per consultare il catalogo aggiornato.</p></noscript>
-    </section>
-    <section class="featured" id="miniapp" aria-label="Laboratorio interattivo">
-      <div class="terminal" aria-hidden="true"><span class="terminal-top">● ● ●</span><span>C:\&gt; DIR<span class="cursor">_</span></span><small>MS-DOS 6.22</small></div>
-      <div class="feature-copy"><p class="eyebrow">Laboratorio interattivo</p><h2>MS-DOS</h2><p>Esplora un sistema operativo a riga di comando direttamente dal browser.</p></div>
-      <a class="feature-link" href="/miniapp/ms-dos/">Apri il simulatore <span aria-hidden="true">↗</span></a>
     </section>
   </main>
   <footer class="shell footer"><span>Andrea Accordino · Didattica</span><span>Tecnologie informatiche</span></footer>

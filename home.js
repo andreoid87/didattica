@@ -1,103 +1,24 @@
 'use strict';
-/* UDA names and stable membership follow AccorTIC's ticAnnualPlan.ts.
-   catalog.json remains the sole authority for published materials. */
-const units=[
-  {
-    "id": "hardware-computer",
-    "title": "Hardware del computer",
-    "prefix": "tic-uda1-"
-  },
-  {
-    "id": "software-informazioni",
-    "title": "Software e informazioni digitali",
-    "prefix": "tic-uda2-"
-  },
-  {
-    "id": "documenti-presentazioni",
-    "title": "Documenti e comunicazione",
-    "prefix": "tic-uda3-"
-  },
-  {
-    "id": "foglio-elettronico",
-    "title": "Dati e foglio elettronico",
-    "prefix": "tic-uda4-"
-  },
-  {
-    "id": "algoritmi-flowgorithm",
-    "title": "Algoritmi e problem solving",
-    "prefix": "tic-uda5-"
-  },
-  {
-    "id": "reti-sicurezza",
-    "title": "Reti e sicurezza digitale",
-    "prefix": "tic-uda6-"
-  },
-  {
-    "id": "ia-progetto",
-    "title": "Intelligenza artificiale",
-    "prefix": "tic-uda7-"
-  }
-];
-const aliases={
-  "interno-pc": 0,
-  "categorie-computer-da-google-slides-20261101": 0,
-  "periferiche-memorie-massa-google-slides-20261101": 0,
-  "tic-sistemi-operativi-2026": 1
-};
-function normalize(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
-function matches(item,unit,query){const hay=normalize([item.title,item.description,unit?.title,item.id].filter(Boolean).join(" "));return normalize(query).split(/\s+/).every(word=>hay.includes(word));}
-function readCatalog(data){if(data?.schemaVersion!==1||!Array.isArray(data.materials))throw Error("Catalogo non valido");const seen=new Set();return data.materials.filter(item=>{if(!item||typeof item.id!=="string"||!/^[a-z][a-z0-9-]{0,79}$/.test(item.id)||item.id==="miniapp"||typeof item.title!=="string"||!item.title.trim()||item.title.length>=200||seen.has(item.id))return false;seen.add(item.id);return true;});}
-function membership(id,units,aliases){if(Object.hasOwn(aliases,id))return aliases[id];return units.findIndex(unit=>id.startsWith(unit.prefix));}
+const defaults=[{"id":"hardware-computer","title":"Hardware del computer","prefix":"tic-uda1-"},{"id":"software-informazioni","title":"Software e informazioni digitali","prefix":"tic-uda2-"},{"id":"documenti-presentazioni","title":"Documenti e comunicazione","prefix":"tic-uda3-"},{"id":"foglio-elettronico","title":"Dati e foglio elettronico","prefix":"tic-uda4-"},{"id":"algoritmi-flowgorithm","title":"Algoritmi e problem solving","prefix":"tic-uda5-"},{"id":"reti-sicurezza","title":"Reti e sicurezza digitale","prefix":"tic-uda6-"},{"id":"ia-progetto","title":"Intelligenza artificiale","prefix":"tic-uda7-"}];
+const aliases={'interno-pc':'hardware-computer','categorie-computer-da-google-slides-20261101':'hardware-computer','periferiche-memorie-massa-google-slides-20261101':'hardware-computer','tic-sistemi-operativi-2026':'software-informazioni'};
+const safeId=v=>typeof v==='string'&&/^[a-z][a-z0-9-]{0,79}$/.test(v);
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const byId=id=>document.getElementById(id);
 const search=byId('search'),status=byId('catalog-status'),container=byId('units'),retry=byId('retry');
-let materials=null,selected=null;
-const panel=byId('unit-content');
-function el(tag,cls,value){const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node;}
-function card(item){
-  const link=el('a','material-card');link.href='/'+item.id+'/';
-  link.append(el('span','material-type','Presentazione'),el('span','material-title',item.title));
-  const description=typeof item.description==='string'?item.description.trim():'';
-  if(description&&description!=='Presentazione didattica · Informatica')link.append(el('span','material-desc',description));
-  link.append(el('span','material-action','Apri materiale ↗'));return link;
-}
-function render(focusIndex=null){
-  const query=search.value,filtering=Boolean(normalize(query)),groups=units.map((unit,index)=>({unit,index,items:[]}));
-  const extra={unit:{title:'Altri materiali'},index:-1,items:[]};
-  for(const item of materials??[]){const index=membership(item.id,units,aliases);const group=index<0?extra:groups[index];if(matches(item,group.unit,query))group.items.push(item);}
-  if(extra.items.length)groups.push(extra);
-  const fragment=document.createDocumentFragment(),content=document.createDocumentFragment();let count=0,focusButton=null;
-  for(const group of groups){
-    count+=group.items.length;
-    if(filtering&&!group.items.length)continue;
-    const active=filtering||selected===group.index;
-    const button=el('button','unit');button.type='button';button.setAttribute('aria-expanded',String(active));button.setAttribute('aria-controls','unit-content');
-    const top=el('span','unit-top');
-    const number=el('span','unit-number',group.index<0?'·':String(group.index+1).padStart(2,'0'));number.setAttribute('aria-hidden','true');
-    const chevron=el('span','unit-chevron','›');chevron.setAttribute('aria-hidden','true');top.append(number,chevron);
-    const title=el('span','unit-title',group.unit.title);
-    title.append(el('span','unit-count',materials===null?'Disponibilità da verificare':group.items.length?group.items.length+(group.items.length===1?' materiale':' materiali'):'Nessun materiale pubblicato'));
-    button.append(top,title);fragment.append(button);
-    if(focusIndex===group.index)focusButton=button;
-    button.addEventListener('click',()=>{
-      if(filtering){const section=byId('unit-result-'+group.index);if(section){section.focus();section.scrollIntoView({block:'nearest'});}return;}
-      selected=selected===group.index?null:group.index;render(group.index);
-    });
-    if(active){
-      const section=el('section','unit-section');section.id='unit-result-'+group.index;section.tabIndex=-1;
-      section.append(el('h2','',group.unit.title));
-      if(group.items.length){const list=el('div','material-list');list.append(...group.items.map(card));section.append(list);}
-      else section.append(el('p','empty',materials===null?'Catalogo non disponibile.':'I materiali compariranno qui quando saranno pubblicati.'));
-      content.append(section);
-    }
-  }
-  container.replaceChildren(fragment);panel.replaceChildren(content);panel.hidden=!panel.childElementCount;
-  if(focusButton)focusButton.focus();
-  if(materials===null)return;
-  status.textContent=filtering?(count?count+' risultati':'Nessun risultato per la ricerca.'):count+(count===1?' materiale pubblicato':' materiali pubblicati');
-}
-async function load(){
-  retry.hidden=true;search.disabled=true;status.textContent='Caricamento dei materiali pubblicati…';
-  try{const response=await fetch('/catalog.json',{cache:'no-store'});if(!response.ok)throw Error('Catalogo non disponibile');materials=readCatalog(await response.json());search.disabled=false;render();}
-  catch{materials=null;search.value='';render();status.textContent='Catalogo temporaneamente non disponibile. Riprova.';retry.hidden=false;}
-}
-search.addEventListener('input',()=>render());retry.addEventListener('click',load);render();void load();
+const params=new URLSearchParams(location.search);
+const requestedLesson=params.get('lezione'),requestedUnit=params.get('unita');
+let units=defaults,lessons=[],labs=[],openIds=new Set(),targetUnit='',targetLesson='',loaded=false,searching=false;
+const covers=new Map();
+function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
+function readCatalog(data){if(data?.schemaVersion!==1||!Array.isArray(data.materials))throw Error('Catalogo non valido');const seen=new Set();return data.materials.filter(m=>m&&safeId(m.id)&&m.id!=='miniapp'&&typeof m.title==='string'&&m.title.trim()&&!seen.has(m.id)&&seen.add(m.id));}
+function configure(catalog,config){const cfg=config?.schemaVersion===1?config:{};const map=new Map(defaults.map(u=>[u.id,u]));const order=[];for(const u of Array.isArray(cfg.units)?cfg.units:[]){if(map.has(u.id)&&!order.includes(u.id)){map.set(u.id,{...map.get(u.id),title:typeof u.title==='string'&&u.title.trim()?u.title:map.get(u.id).title});order.push(u.id);}}units=[...order,...defaults.map(u=>u.id).filter(id=>!order.includes(id))].map(id=>map.get(id));const entries=new Map(catalog.map(m=>[m.id,m]));const result=[];for(const m of Array.isArray(cfg.lessons)?cfg.lessons:[]){if(!entries.has(m.id))continue;const base=entries.get(m.id);entries.delete(m.id);result.push({...base,unit:map.has(m.unit)?m.unit:membership(m.id),title:typeof m.title==='string'&&m.title.trim()?m.title:base.title,description:typeof m.description==='string'?m.description:base.description});}for(const m of entries.values())result.push({...m,unit:membership(m.id)});lessons=result;const seen=new Set();labs=(Array.isArray(cfg.labs)?cfg.labs:[]).filter(m=>m&&safeId(m.id)&&map.has(m.unit)&&typeof m.title==='string'&&typeof m.description==='string'&&!seen.has(m.id)&&seen.add(m.id));if(lessons.some(m=>!m.unit))units=[...units,{id:'altri-materiali',title:'Altri materiali'}];targetLesson=lessons.find(m=>m.id===requestedLesson)?.id||'';targetUnit=lessons.find(m=>m.id===targetLesson)?.unit||units.find(u=>u.id===requestedUnit)?.id||defaults[Number(requestedUnit)-1]?.id||'';if(targetUnit)openIds.add(targetUnit);}
+function membership(id){return aliases[id]||defaults.find(u=>id.startsWith(u.prefix))?.id||'';}
+function linkFor(unit,lesson){const url=new URL('/',location.origin);url.searchParams.set('unita',unit);if(lesson)url.searchParams.set('lezione',lesson);return url.href;}
+function copyButton(unit,lesson){const b=el('button','copy','Copia link');b.type='button';b.addEventListener('click',async()=>{const url=linkFor(unit,lesson);try{await navigator.clipboard.writeText(url);b.textContent='Copiato';setTimeout(()=>b.textContent='Copia link',1600);}catch{window.prompt('Copia il link didattico',url);}});return b;}
+function matches(m,u,q){return norm(q).split(/\s+/).every(w=>norm([m.title,m.description,u.title,m.id].join(' ')).includes(w));}
+async function coverData(id){if(!covers.has(id))covers.set(id,(async()=>{const base=new URL('/'+id+'/',location.origin);const r=await fetch(base,{cache:'no-cache'});if(!r.ok)throw Error('cover');const doc=new DOMParser().parseFromString(await r.text(),'text/html');const slide=doc.querySelector('section.slide');const canvas=slide?.querySelector('.canvas');if(!canvas)throw Error('cover');const styles=Array.from(slide.querySelectorAll('style'),s=>s.textContent).join('\n');for(const n of canvas.querySelectorAll('script,iframe,object,embed,link,meta,form,base,video,audio,svg foreignObject'))n.remove();for(const n of [canvas,...canvas.querySelectorAll('*')]){for(const a of Array.from(n.attributes)){if(/^on/i.test(a.name)||['srcdoc','href','srcset','action','formaction'].includes(a.name))n.removeAttribute(a.name);else if(a.name==='src'){try{const u=new URL(a.value,base);if(u.origin!==location.origin||!u.pathname.startsWith(base.pathname+'assets/'))n.removeAttribute(a.name);else n.setAttribute('src',u.href);}catch{n.removeAttribute(a.name);}}}}const count=doc.querySelectorAll('section.slide').length;const csp="default-src 'none'; style-src 'unsafe-inline'; img-src "+location.origin+"; base-uri 'none'; form-action 'none'";return{count,html:'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><style>html,body{margin:0;width:960px;height:540px;overflow:hidden}'+styles+'</style></head><body>'+canvas.outerHTML+'</body></html>'};})().catch(e=>{covers.delete(id);throw e;}));return covers.get(id);}
+function loadCover(item,cover,label){if(cover.dataset.loaded)return;cover.dataset.loaded='1';void coverData(item.id).then(data=>{if(!cover.isConnected)return;const frame=el('iframe');frame.title='Copertina: '+item.title;frame.setAttribute('sandbox','');frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.srcdoc=data.html;cover.replaceChildren(frame);const size=()=>{frame.style.transform='scale('+cover.clientWidth/960+')';};size();const observer=new ResizeObserver(()=>{if(!cover.isConnected){observer.disconnect();return;}size();});observer.observe(cover);if(data.count)label.textContent+=' · '+data.count+' SLIDE';}).catch(()=>{cover.dataset.loaded='';});}
+function card(m,index,unit){const box=el('article','lesson'+(m.id===targetLesson?' highlight':''));box.id='lesson-'+m.id;const a=el('a','lesson-link');a.href='/'+m.id+'/';const cover=el('div','cover',m.title);const body=el('div','lesson-copy');const label=el('span','lesson-label','LEZIONE '+String(index+1).padStart(2,'0'));body.append(label,el('span','lesson-title',m.title));if(m.description&&m.description!=='Presentazione didattica · Informatica')body.append(el('span','desc',m.description));body.append(el('span','action','Studia la lezione →'));a.append(cover,body);box.append(a,copyButton(unit,m.id));return {box,load:()=>loadCover(m,cover,label)};}
+function render(){const q=search.value,filter=Boolean(norm(q));const frag=document.createDocumentFragment();let count=0;for(let i=0;i<units.length;i++){const u=units[i],all=lessons.filter(m=>(m.unit||'altri-materiali')===u.id),allLabs=labs.filter(m=>m.unit===u.id),ls=all.filter(m=>matches(m,u,q)),lb=allLabs.filter(m=>matches(m,u,q));if(filter&&!ls.length&&!lb.length)continue;count+=ls.length+lb.length;const d=el('details','unit'+(u.id===targetUnit?' target':''));d.id='unit-'+u.id;d.open=filter||openIds.has(u.id);const s=el('summary');s.append(el('span','number',String(i+1).padStart(2,'0')));const name=el('span','unit-name',u.title);name.append(el('span','count',all.length+' '+(all.length===1?'lezione':'lezioni')+(allLabs.length?' · '+allLabs.length+' '+(allLabs.length===1?'laboratorio':'laboratori'):'')));s.append(name,el('span','chevron','›'));d.append(s);const body=el('div','unit-body'),head=el('div','section-head');head.append(el('h2','', 'Lezioni'),copyButton(u.id));body.append(head,el('p','subtitle','Materiali di studio e preparazione alle verifiche.'));const cards=ls.map(m=>card(m,all.indexOf(m),u.id));if(cards.length){const list=el('div','lessons');list.append(...cards.map(c=>c.box));body.append(list);}else body.append(el('p','empty','Nessuna lezione pubblicata.'));if(lb.length){const lh=el('div','section-head labs-head');lh.append(el('h2','','Laboratori interattivi'),el('span','desc',lb.length+' simulatori'));body.append(lh);const list=el('div','labs');for(const m of lb){const a=el('a','lab');a.href='/miniapp/'+m.id+'/';const cp=el('div','lab-copy');cp.append(el('strong','',m.title),el('small','',m.description));a.append(el('span','lab-icon',m.id==='ms-dos'?'>_':m.id==='ascii'?'A·1':'RGB'),cp,el('span','action','Avvia →'));list.append(a);}body.append(list);}d.append(body);d.addEventListener('toggle',()=>{if(!filter){if(d.open)openIds.add(u.id);else openIds.delete(u.id);}if(d.open)cards.forEach(c=>c.load());});frag.append(d);if(d.open)queueMicrotask(()=>cards.forEach(c=>c.load()));}container.replaceChildren(frag);status.textContent=filter?count+' risultati':lessons.length+' lezioni pubblicate · '+labs.length+' laboratori interattivi';}
+async function load(){retry.hidden=true;search.disabled=true;status.textContent='Caricamento dei materiali…';try{const [r,p]=await Promise.all([fetch('/catalog.json',{cache:'no-store'}),fetch('/path.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)]);if(!r.ok)throw Error('Catalogo');configure(readCatalog(await r.json()),p);search.disabled=false;render();if(!loaded&&targetUnit){requestAnimationFrame(()=>byId(targetLesson?'lesson-'+targetLesson:'unit-'+targetUnit)?.scrollIntoView({block:'start'}));}loaded=true;}catch{status.textContent='Catalogo temporaneamente non disponibile. Riprova.';retry.hidden=false;}}
+search.addEventListener('input',render);retry.addEventListener('click',load);void load();

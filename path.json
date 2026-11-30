@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "hardware-computer",
+      "title": "Hardware del computer",
+      "prefix": "tic-uda1-"
+    },
+    {
+      "id": "software-informazioni",
+      "title": "Software e informazioni digitali",
+      "prefix": "tic-uda2-"
+    },
+    {
+      "id": "documenti-presentazioni",
+      "title": "Documenti e comunicazione",
+      "prefix": "tic-uda3-"
+    },
+    {
+      "id": "foglio-elettronico",
+      "title": "Dati e foglio elettronico",
+      "prefix": "tic-uda4-"
+    },
+    {
+      "id": "algoritmi-flowgorithm",
+      "title": "Algoritmi e problem solving",
+      "prefix": "tic-uda5-"
+    },
+    {
+      "id": "reti-sicurezza",
+      "title": "Reti e sicurezza digitale",
+      "prefix": "tic-uda6-"
+    },
+    {
+      "id": "ia-progetto",
+      "title": "Intelligenza artificiale",
+      "prefix": "tic-uda7-"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "categorie-computer-da-google-slides-20261101",
+      "unit": "hardware-computer",
+      "description": "Dispositivi e campi di applicazione"
+    },
+    {
+      "id": "interno-pc",
+      "unit": "hardware-computer",
+      "description": "CPU, memorie e scheda madre"
+    },
+    {
+      "id": "periferiche-memorie-massa-google-slides-20261101",
+      "unit": "hardware-computer",
+      "description": "Input, output e archiviazione"
+    },
+    {
+      "id": "tic-uda2-rappresentazione-informazioni-2026",
+      "unit": "software-informazioni",
+      "description": "Codifica di testi, immagini, audio e video"
+    },
+    {
+      "id": "tic-uda2-sistemi-operativi-2026",
+      "unit": "software-informazioni",
+      "description": "Sistemi operativi, interfacce e gestione dei file"
+    }
+  ],
+  "labs": [
+    {
+      "id": "ascii",
+      "unit": "software-informazioni",
+      "title": "Laboratorio ASCII",
+      "description": "Codifica dei caratteri"
+    },
+    {
+      "id": "pixel-rgb",
+      "unit": "software-informazioni",
+      "title": "Pixel e RGB",
+      "description": "Rappresentazione dei colori"
+    },
+    {
+      "id": "ms-dos",
+      "unit": "software-informazioni",
+      "title": "MS-DOS",
+      "description": "Interfaccia a riga di comando"
+    }
+  ]
+}
