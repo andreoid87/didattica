@@ -112,13 +112,17 @@ body.single main{padding:0}
 
 .miniapp-terminal,.miniapp-terminal iframe{background:#000}
 
-/* One floating LIM control, with a slim horizontal safe area rather than a header.
-   The viewport keeps its full height; no interactive pixels are covered. */
-[data-accortic-miniapp="v1"]{--miniapp-control-size:44px;--miniapp-control-inset:5px}
-[data-accortic-miniapp="v1"] .miniapp-viewport{padding-right:calc(var(--miniapp-control-size) + 2 * var(--miniapp-control-inset))}
-.miniapp-expand-button{position:absolute;top:var(--miniapp-control-inset);right:var(--miniapp-control-inset);z-index:5;width:var(--miniapp-control-size);height:var(--miniapp-control-size);min-width:0;min-height:0;padding:0;display:grid;place-items:center;overflow:hidden;font-size:0;line-height:1;border:1px solid #82a6ac;border-radius:9px;background:rgba(255,255,255,.92);color:#155267;box-shadow:0 2px 6px #15333b22;cursor:pointer;touch-action:manipulation}
-.miniapp-expand-button::before{content:"⛶";font:700 25px/1 Arial,sans-serif}
-.miniapp-expanded .miniapp-expand-button::before{content:"×";font-size:30px}
-.miniapp-expand-button:hover{background:#fff;border-color:#007b8d}
+
+
+/* External LIM control: full iframe width and height in both modes.
+   Clip the viewport, not its host, so the button above the frame remains visible. */
+[data-accortic-miniapp="v1"]{--miniapp-control-size:44px;overflow:visible!important}
+[data-accortic-miniapp="v1"] .miniapp-viewport{padding:0;border-radius:inherit}
+.miniapp-expand-button{position:absolute;bottom:calc(100% + 2px);right:0;top:auto;z-index:5;width:var(--miniapp-control-size);height:var(--miniapp-control-size);min-width:0;min-height:0;padding:0;display:grid;place-items:center;overflow:visible;font-size:0;line-height:1;border:0;background:transparent;color:#155267;cursor:pointer;touch-action:manipulation}
+.miniapp-expand-button::before{content:"⛶";display:grid;place-items:center;width:34px;height:34px;border:1px solid #82a6ac;border-radius:7px;background:rgba(255,255,255,.92);box-shadow:0 2px 6px #15333b22;font:700 23px/1 Arial,sans-serif}
+.miniapp-expanded .miniapp-expand-button{top:8px;right:8px;bottom:auto}
+.miniapp-expanded .miniapp-expand-button::before{content:"×";font-size:28px}
+.miniapp-expand-button:hover::before{background:#fff;border-color:#007b8d}
 .miniapp-expand-button:focus-visible{outline:3px solid #009fb2;outline-offset:1px}
-.miniapp-expanded{--miniapp-control-size:48px;--miniapp-control-inset:8px}
+@media print{.miniapp-expand-button{display:none!important}}
+
