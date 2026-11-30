@@ -106,6 +106,12 @@
       "unit": "software-informazioni",
       "title": "Campionamento audio",
       "description": "Confronta il suono originale e i campioni digitali"
+    },
+    {
+      "id": "video",
+      "unit": "software-informazioni",
+      "title": "Video: FPS e risoluzione",
+      "description": "Confronta fluidità e dettaglio dei fotogrammi"
     }
   ]
 }
