@@ -3,3 +3,6 @@
 .is-embedded .bitmap-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
 .is-embedded .bitmap-heading h2{margin:0;text-align:left}
 .is-embedded #reset{flex:none;font-size:clamp(11px,1.3vw,16px);color:#15333b}
+
+/* Compact slide viewport: use available height instead of scrolling past codes. */
+@media(min-width:650px) and (max-height:380px){.is-embedded .workspace{padding:5px 10px;gap:12px;align-items:center}.is-embedded .bitmap-heading{margin-bottom:4px}.is-embedded #reset{min-height:28px;padding:3px 8px}.is-embedded #pixels{width:min(100%,max(100px,calc(100dvh - 84px)))}.is-embedded .sample{margin-top:4px}.is-embedded .channel{padding:4px 8px}.is-embedded .line{grid-template-columns:80px minmax(0,1fr) 28px 40px 28px}.is-embedded #channels{gap:4px}.is-embedded .bits{margin-top:3px}.is-embedded .range,.is-embedded .step,.is-embedded .bit{height:26px}.is-embedded .total{margin-top:4px;padding:5px 3px}}

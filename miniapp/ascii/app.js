@@ -24,3 +24,5 @@ if(window.parent!==window){
   document.documentElement.classList.add('is-embedded');
   document.querySelector('#labView footer').prepend($('back'));
 }
+
+if(window.parent!==window){addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();window.parent.postMessage({type:'accortic-miniapp-close-v1'},'*');}});}
