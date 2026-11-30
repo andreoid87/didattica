@@ -54,14 +54,14 @@
       "description": "Input, output e archiviazione"
     },
     {
-      "id": "tic-uda2-rappresentazione-informazioni-2026",
-      "unit": "software-informazioni",
-      "description": "Codifica di testi, immagini, audio e video"
-    },
-    {
       "id": "tic-uda2-sistemi-operativi-2026",
       "unit": "software-informazioni",
       "description": "Sistemi operativi, interfacce e gestione dei file"
+    },
+    {
+      "id": "tic-uda2-rappresentazione-informazioni-2026",
+      "unit": "software-informazioni",
+      "description": "Codifica di testi, immagini, audio e video"
     }
   ],
   "labs": [
