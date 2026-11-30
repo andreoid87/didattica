@@ -1,0 +1,2 @@
+# Laboratorio JPEG
+Compressione reale via Canvas API, a risoluzione costante. Dimensioni calcolate sui byte dei file codificati (kB decimali). Foto NASA, dominio pubblico, distribuita nel dataset scikit-image v0.19.3: https://github.com/scikit-image/scikit-image/blob/v0.19.3/skimage/data/astronaut.png ; attribuzione e licenza: https://github.com/scikit-image/scikit-image/blob/v0.19.3/skimage/data/_fetchers.py ; fonte NASA: https://flic.kr/p/r9qvLn . Ritaglio in memoria. Nessuna rete, persistenza o telemetria.
