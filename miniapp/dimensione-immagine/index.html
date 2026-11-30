@@ -1,1 +1,29 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Dimensione di un’immagine</title><link rel="stylesheet" href="./styles.css?asset=photo-palette-v3"><script src="./photo.js?asset=chelsea-v1" defer></script><script src="./app.js?asset=photo-palette-v3" defer></script></head><body><main><div class="workspace"><section class="resolution"><h2>RISOLUZIONE</h2><div id="small" class="presets" role="group" aria-label="Risoluzioni disegnabili"></div><h3>FOTOCAMERE SMARTPHONE</h3><div id="phone" class="presets" role="group" aria-label="Risoluzioni fotografiche indicative"></div><small>Preset indicativi · 200 MP: modalità massima</small></section><section class="drawing"><div class="heading"><h2 id="image-heading">DISEGNA I TUOI PIXEL</h2><button id="reset" type="button" title="Ripristina" aria-label="Ripristina disegno">↺</button><button id="clear" type="button" title="Cancella disegno" aria-label="Cancella disegno">×</button></div><div class="stage"><div id="frame"><canvas id="picture" tabindex="0" role="img" aria-label="Disegno a pixel; usa le frecce e spazio per colorare"></canvas><canvas id="grid" aria-hidden="true"></canvas><canvas id="photo" role="img" aria-label="Fotografia di un gatto, anteprima della profondità di colore" hidden></canvas></div></div><div id="palette" role="group" aria-label="Palette colori"></div><div class="extra"><label id="customWrap">Colore <input id="custom" type="color" value="#cf4144"></label><label id="grayWrap" hidden>Grigio <input id="gray" type="range" min="0" max="255" value="128"></label><small id="sample"></small><small id="palette-note" hidden>Valori discreti · banda indicativa</small></div></section><section class="size"><h2>PROFONDITÀ COLORE</h2><div id="depth" role="group" aria-label="Bit per pixel"></div><small id="colors"></small><hr><h2>SPAZIO NON COMPRESSO</h2><small id="pixels"></small><strong id="bits"></strong><strong id="bytes"></strong><div id="comparison">Una foto da 48 MP, a 24 bit:<br><b>144 MB non compressi</b></div></section></div><div class="formula" aria-live="polite"><small>LARGHEZZA × ALTEZZA × BIT PER PIXEL</small><strong id="formula"></strong><small>Solo dati pixel · senza compressione, metadati o intestazioni</small></div></main></body></html>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Dimensione di un’immagine</title><link rel="stylesheet" href="./styles.css?asset=equation-v4"><script src="./photo.js?asset=chelsea-v1" defer></script><script src="./app.js?asset=equation-v4" defer></script></head>
+<body><main>
+<div class="workspace">
+<section class="drawing" aria-label="Anteprima immagine">
+<div class="stage"><div id="frame"><canvas id="picture" tabindex="0" role="img" aria-label="Disegno a pixel; usa le frecce e spazio per colorare"></canvas><canvas id="grid" aria-hidden="true"></canvas><canvas id="photo" role="img" aria-label="Fotografia di un gatto, anteprima della profondità di colore" hidden></canvas></div></div>
+<div class="image-caption"><strong id="image-heading">DISEGNA I TUOI PIXEL</strong><small id="sample"></small></div>
+</section>
+<section class="controls" aria-label="Risoluzione e colore">
+<div class="group"><h2>RISOLUZIONE</h2><div id="small" class="presets" role="group" aria-label="Risoluzioni disegnabili"></div></div>
+<div class="group"><div class="group-heading"><h2>FOTOCAMERE</h2><small>200 MP: modalità massima</small></div><div id="phone" class="presets" role="group" aria-label="Risoluzioni fotografiche indicative"></div></div>
+<div class="group"><div class="group-heading"><h2>BIT PER PIXEL</h2><small id="colors"></small></div><div id="depth" role="group" aria-label="Bit per pixel"></div></div>
+<div class="color-tools"><div id="palette" role="group" aria-label="Palette colori"></div><label id="customWrap" title="Scegli colore"><input id="custom" type="color" value="#cf4144" aria-label="Scegli colore"></label><label id="grayWrap" hidden title="Scegli livello di grigio"><input id="gray" type="range" min="0" max="255" value="128" aria-label="Scegli livello di grigio"></label><button id="reset" type="button" title="Ripristina disegno" aria-label="Ripristina disegno">↺</button><button id="clear" type="button" title="Cancella disegno" aria-label="Cancella disegno">×</button></div>
+<small id="palette-note" hidden>Valori discreti · banda indicativa</small>
+</section></div>
+<section class="calculation" aria-label="Calcolo dello spazio non compresso">
+<div class="calc-heading"><h2>SPAZIO NON COMPRESSO</h2><small>Solo dati dei pixel</small></div>
+<div class="equation" aria-live="polite" aria-atomic="true">
+<div class="term"><span>LARGHEZZA</span><strong id="width-value"></strong><small>pixel</small></div>
+<b class="operator" aria-label="per">×</b>
+<div class="term"><span>ALTEZZA</span><strong id="height-value"></strong><small>pixel</small></div>
+<b class="operator" aria-label="per">×</b>
+<div class="term"><span>BIT PER PIXEL</span><strong id="depth-value"></strong><small>bit</small></div>
+<b class="operator" aria-label="uguale">=</b>
+<div class="term result"><span>BIT TOTALI</span><strong id="bits"></strong><small>bit</small></div>
+<b class="operator divide" aria-label="diviso otto">÷ 8</b>
+<div class="term result"><span>BYTE TOTALI</span><strong id="bytes"></strong><small id="byte-unit">byte</small></div>
+</div></section>
+</main></body></html>
