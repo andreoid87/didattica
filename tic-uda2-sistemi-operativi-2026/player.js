@@ -294,6 +294,9 @@ for(const host of document.querySelectorAll('div[data-accortic-miniapp="v1"]')){
     host.textContent='Miniapp da configurare. Apri la slide nell’editor.';
     continue;
   }
+  // Public miniapps have a stable mutable URL. Validate the marker first, then bypass stale HTML once per iframe session.
+  const miniappFreshUrl=new URL(url);
+  if(miniappFreshUrl.hostname==='edu.accordino.it')miniappFreshUrl.searchParams.set('_refresh',String(Date.now()));
   const expand=document.createElement('button');expand.type='button';expand.className='miniapp-expand-button';
   expand.textContent='Espandi per LIM';expand.title='Espandi per LIM';expand.setAttribute('aria-label','Espandi '+title+' per LIM');
   const viewport=document.createElement('div');viewport.className='miniapp-viewport';
@@ -305,13 +308,13 @@ for(const host of document.querySelectorAll('div[data-accortic-miniapp="v1"]')){
   viewport.append(frame);
   host.replaceChildren(expand,viewport);
   const slide=host.closest('section.slide');
-  if(!slide?.hidden)frame.src=url;
+  if(!slide?.hidden)frame.src=miniappFreshUrl.href;
   else{
     // Load when this slide is first shown, then keep the same browsing context.
     const observer=new MutationObserver(()=>{
       if(slide.hidden)return;
       observer.disconnect();
-      frame.src=url;
+      frame.src=miniappFreshUrl.href;
     });
     observer.observe(slide,{attributes:true,attributeFilter:['hidden']});
   }

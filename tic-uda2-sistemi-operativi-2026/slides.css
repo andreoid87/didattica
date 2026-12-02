@@ -112,8 +112,6 @@ body.single main{padding:0}
 
 .miniapp-terminal,.miniapp-terminal iframe{background:#000}
 
-
-
 /* External LIM control: full iframe width and height in both modes.
    Clip the viewport, not its host, so the button above the frame remains visible. */
 [data-accortic-miniapp="v1"]{--miniapp-control-size:44px;overflow:visible!important}
