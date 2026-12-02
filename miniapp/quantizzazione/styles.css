@@ -8,3 +8,49 @@ button,input{font:inherit;color:inherit}button,.file{min-height:44px;background:
 .embedded header{display:none}.embedded main{padding:6px;gap:5px}.embedded .controls{margin-right:46px}
 @media(min-width:681px) and (max-height:450px){main,.embedded main{padding:4px;gap:4px}.controls,.embedded .controls{padding:3px 6px;gap:6px}.embedded .controls{margin-right:0}button,.file{min-height:28px;padding:3px 7px;font-size:11px}.depth label{font-size:11px}.depth output,.level-count strong{font-size:15px}.level-count{padding:3px 5px}.level-count small,.ends,small{font-size:9px}input[type=range]{height:19px}.workspace{gap:6px}.plot,.conversion,.storage{padding:5px;gap:4px}.section-head strong{font-size:13px}.section-head small{font-size:10px}th,td{padding:3px 2px}th{font-size:11px}table{font-size:11px}td:last-child{font-size:10px}.explanation{font-size:10px}.operand{padding:2px;gap:1px}.operand small{font-size:9px}.operand strong{font-size:16px}.operator{font-size:16px;padding-bottom:3px}.durations strong{font-size:13px}.durations small{font-size:9px}.durations>div{padding:0}footer{font-size:9px}.storage .section-head{gap:4px}#positionBox{padding-top:1px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4px}#positionBox label,#positionText{font-size:10px}}
 @media(max-width:680px){main{gap:9px;padding:9px}.controls{flex-wrap:wrap;gap:8px;padding:8px}.switch{flex:1}.switch button{flex:1}.depth{flex-basis:100%;order:3}.level-count{order:4;flex:1}.file{flex:1;justify-content:center}.workspace{display:flex;flex-direction:column;flex:none}#graph{height:clamp(145px,24dvh,210px);flex:none}.table-wrap{flex:none;height:auto;contain:none;overflow:visible}table{font-size:12px}td:last-child{font-size:10px}.formula{gap:3px}.operand strong{font-size:14px}.operand small{font-size:10px}.durations strong{font-size:14px}.embedded .controls{margin-right:0}.embedded main{padding-top:44px}}
+
+/* Attention first: one shared workspace, sparse dividers, one accent. */
+.controls{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:5px 8px 10px;gap:14px}
+.level-count{background:transparent;border-radius:0;border-left:1px solid var(--line);padding:3px 12px}
+.level-count strong{font-size:clamp(16px,1.8vw,25px)}
+.level-count sup{font-size:.65em}
+.workspace{background:#fff;border:1px solid var(--line);border-radius:10px;gap:0;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.plot,.conversion{border:0;border-radius:0;background:transparent;padding:12px;gap:7px}
+.conversion{border-left:1px solid #e1e6e8}
+.section-head strong{font-size:clamp(15px,1.45vw,22px)}
+.section-head small{color:#506776;font-size:12px}
+.table-wrap{flex:1 1 0;min-height:0}
+table{font-size:clamp(12px,1.35vw,19px)}
+th{background:transparent;color:#506776;border-bottom:1px solid #b9d1d3}
+th small{font-size:11px}
+tr:nth-child(even) td{background:transparent}
+tr.selected td{background:#eef6f5}
+tr.selected td:first-child{box-shadow:inset 3px 0 #c73737}
+td:nth-child(2),td:nth-child(4),th:nth-child(2),th:nth-child(4){color:#8ba0a2}
+.explanation{margin-top:auto;font-size:clamp(11px,1.05vw,15px)}
+.actions{justify-content:flex-start}
+.actions button{min-height:36px;border:0;background:transparent;color:var(--teal);padding:5px 9px}
+.storage{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 8px 3px;gap:7px}
+.formula{gap:6px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.operand,.operand.result{background:transparent;padding:2px 3px;border-radius:0;gap:2px}
+.operand strong{color:#15333b;font-size:clamp(17px,1.7vw,25px)}
+.operand.result strong{color:var(--teal)}
+.operand.result small{color:var(--muted)}
+.operator{color:#506776;font-size:18px;padding:0;align-self:end;margin-bottom:3px}
+.durations{border-top:1px solid #dfe9e8;padding-top:5px;gap:0}
+.durations strong{color:#15333b;font-size:clamp(14px,1.4vw,20px)}
+.durations>div{display:flex;align-items:baseline;justify-content:center;gap:7px;flex-wrap:wrap}
+footer{opacity:.9}
+@media(min-width:681px) and (max-height:450px){
+.controls,.embedded .controls{padding:3px 5px 5px;gap:7px}
+.level-count{padding:2px 6px}.level-count strong{font-size:15px}
+.workspace{gap:0}.plot,.conversion{padding:6px;gap:3px}
+.section-head strong{font-size:12px}.section-head small{font-size:10px}
+th small{font-size:9px}table{font-size:11px}th,td{padding:3px 2px}
+.actions button{min-height:24px;font-size:11px;padding:2px 4px}
+.storage{padding:4px 5px 1px;gap:3px}
+.operand strong,.operand.result strong{font-size:15px}.operator{font-size:14px}
+.operand small{font-size:9px}.durations{padding-top:2px}.durations strong{font-size:12px}
+.durations>div{gap:4px}.explanation{font-size:10px}
+}
+@media(max-width:680px){.workspace{gap:0}.conversion{border-left:0;border-top:1px solid var(--line)}.controls{gap:8px}.level-count{border-left:0}.durations>div{flex-direction:column;align-items:center;gap:2px}.operand strong{font-size:14px}}
