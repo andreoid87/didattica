@@ -677,3 +677,30 @@ Object.assign(globalThis.AccorTICLocales["ar"],{
   "Libro: p. 61 · Esempi integrativi": "الكتاب: ص 61 · أمثلة إضافية",
   "Miniapp: Famiglie di sistemi operativi": "تطبيق مصغر: فئات أنظمة التشغيل"
 });
+
+Object.assign(globalThis.AccorTICLocales["ar"],{
+  "Famiglia del sistema operativo": "فئة نظام التشغيل",
+  "Desktop (tower)": "حاسوب مكتبي (برج)",
+  "Laptop": "حاسوب محمول",
+  "All-in-one": "حاسوب الكل في واحد",
+  "Hardware diverso, stessa famiglia di SO desktop.": "أجهزة مختلفة، وفئة أنظمة تشغيل مكتبية واحدة.",
+  "Pensato per schermi ampi, finestre e attività di uso generale.": "مصمم للشاشات الكبيرة والنوافذ والمهام العامة.",
+  "Smartphone": "هاتف ذكي",
+  "Tablet": "جهاز لوحي",
+  "E-reader": "قارئ إلكتروني",
+  "Dispositivi portatili: touch, batteria e sensori.": "أجهزة محمولة: لمس وبطارية ومستشعرات.",
+  "Gli e-reader possono usare sistemi specializzati, spesso basati su Linux.": "قد تستخدم القارئات الإلكترونية أنظمة متخصصة، غالبًا مبنية على Linux.",
+  "Client": "عميل",
+  "Rete": "شبكة",
+  "Server": "خادم",
+  "Richieste e risposte": "طلبات واستجابات",
+  "Un computer offre servizi ad altri computer attraverso la rete.": "يقدم حاسوب خدمات لحواسيب أخرى عبر الشبكة.",
+  "Spesso senza monitor o interfaccia grafica: gestione da remoto.": "غالبًا دون شاشة أو واجهة رسومية: إدارة عن بعد.",
+  "Centralina auto": "وحدة التحكم بالسيارة",
+  "Frigorifero": "ثلاجة",
+  "Controllo motore": "التحكم بالمحرك",
+  "Controllo temperatura": "التحكم بالحرارة",
+  "Sensori e attuatori": "مستشعرات ومشغلات",
+  "Computer integrati in dispositivi per compiti specifici.": "حواسيب مدمجة في أجهزة لتنفيذ مهام محددة.",
+  "Una scheda Arduino Uno classica esegue normalmente firmware senza SO.": "تشغّل لوحة Arduino Uno التقليدية عادةً برنامجًا ثابتًا دون نظام تشغيل."
+});

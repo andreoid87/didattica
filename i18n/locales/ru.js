@@ -677,3 +677,30 @@ Object.assign(globalThis.AccorTICLocales["ru"],{
   "Libro: p. 61 · Esempi integrativi": "Учебник: с. 61 · Дополнительные примеры",
   "Miniapp: Famiglie di sistemi operativi": "Мини-приложение: семейства операционных систем"
 });
+
+Object.assign(globalThis.AccorTICLocales["ru"],{
+  "Famiglia del sistema operativo": "Семейство операционных систем",
+  "Desktop (tower)": "Настольный ПК (башня)",
+  "Laptop": "Ноутбук",
+  "All-in-one": "Моноблок",
+  "Hardware diverso, stessa famiglia di SO desktop.": "Разное оборудование, одно семейство настольных ОС.",
+  "Pensato per schermi ampi, finestre e attività di uso generale.": "Для больших экранов, окон и задач общего назначения.",
+  "Smartphone": "Смартфон",
+  "Tablet": "Планшет",
+  "E-reader": "Электронная книга",
+  "Dispositivi portatili: touch, batteria e sensori.": "Портативные устройства: сенсорный ввод, батарея и датчики.",
+  "Gli e-reader possono usare sistemi specializzati, spesso basati su Linux.": "Электронные книги могут использовать специализированные системы, часто на базе Linux.",
+  "Client": "Клиент",
+  "Rete": "Сеть",
+  "Server": "Сервер",
+  "Richieste e risposte": "Запросы и ответы",
+  "Un computer offre servizi ad altri computer attraverso la rete.": "Компьютер предоставляет другим компьютерам услуги по сети.",
+  "Spesso senza monitor o interfaccia grafica: gestione da remoto.": "Часто без монитора или графического интерфейса: удалённое управление.",
+  "Centralina auto": "Блок управления автомобилем",
+  "Frigorifero": "Холодильник",
+  "Controllo motore": "Управление двигателем",
+  "Controllo temperatura": "Управление температурой",
+  "Sensori e attuatori": "Датчики и исполнительные устройства",
+  "Computer integrati in dispositivi per compiti specifici.": "Компьютеры, встроенные в устройства для конкретных задач.",
+  "Una scheda Arduino Uno classica esegue normalmente firmware senza SO.": "Классическая Arduino Uno обычно выполняет прошивку без ОС."
+});

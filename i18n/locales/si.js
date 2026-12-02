@@ -677,3 +677,30 @@ Object.assign(globalThis.AccorTICLocales["si"],{
   "Libro: p. 61 · Esempi integrativi": "පොත: පිටුව 61 · අමතර උදාහරණ",
   "Miniapp: Famiglie di sistemi operativi": "කුඩා යෙදුම: මෙහෙයුම් පද්ධති වර්ග"
 });
+
+Object.assign(globalThis.AccorTICLocales["si"],{
+  "Famiglia del sistema operativo": "මෙහෙයුම් පද්ධති වර්ගය",
+  "Desktop (tower)": "ඩෙස්ක්ටොප් (ටවර්)",
+  "Laptop": "ලැප්ටොප්",
+  "All-in-one": "ඕල්-ඉන්-වන්",
+  "Hardware diverso, stessa famiglia di SO desktop.": "දෘඩාංග වෙනස් වුවත් ඩෙස්ක්ටොප් මෙහෙයුම් පද්ධති වර්ගය එකමය.",
+  "Pensato per schermi ampi, finestre e attività di uso generale.": "විශාල තිර, කවුළු හා පොදු කාර්යයන් සඳහා නිර්මාණය කර ඇත.",
+  "Smartphone": "ස්මාර්ට්ෆෝන්",
+  "Tablet": "ටැබ්ලට්",
+  "E-reader": "විද්‍යුත් පොත් කියවනය",
+  "Dispositivi portatili: touch, batteria e sensori.": "අතේ ගෙන යා හැකි උපාංග: ස්පර්ශය, බැටරිය හා සංවේදක.",
+  "Gli e-reader possono usare sistemi specializzati, spesso basati su Linux.": "විද්‍යුත් පොත් කියවන උපාංග බොහෝවිට Linux මත පදනම් වූ විශේෂිත පද්ධති භාවිත කරයි.",
+  "Client": "සේවාලාභියා",
+  "Rete": "ජාලය",
+  "Server": "සේවාදායකය",
+  "Richieste e risposte": "ඉල්ලීම් හා ප්‍රතිචාර",
+  "Un computer offre servizi ad altri computer attraverso la rete.": "පරිගණකයක් ජාලය හරහා අනෙක් පරිගණකවලට සේවා සපයයි.",
+  "Spesso senza monitor o interfaccia grafica: gestione da remoto.": "බොහෝවිට මොනිටරයක් හෝ චිත්‍රක අතුරුමුහුණතක් නැත: දුරස්ථ පාලනය.",
+  "Centralina auto": "මෝටර් රථ පාලන ඒකකය",
+  "Frigorifero": "ශීතකරණය",
+  "Controllo motore": "එන්ජින් පාලනය",
+  "Controllo temperatura": "උෂ්ණත්ව පාලනය",
+  "Sensori e attuatori": "සංවේදක හා ක්‍රියාකාරක",
+  "Computer integrati in dispositivi per compiti specifici.": "විශේෂිත කාර්යයන් සඳහා උපාංග තුළ සවි කළ පරිගණක.",
+  "Una scheda Arduino Uno classica esegue normalmente firmware senza SO.": "සාමාන්‍ය Arduino Uno පුවරුව බොහෝවිට මෙහෙයුම් පද්ධතියක් නොමැතිව ෆර්ම්වෙයාර් ක්‍රියාත්මක කරයි."
+});

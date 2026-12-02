@@ -677,3 +677,30 @@ Object.assign(globalThis.AccorTICLocales["pt"],{
   "Libro: p. 61 · Esempi integrativi": "Livro: p. 61 · Exemplos adicionais",
   "Miniapp: Famiglie di sistemi operativi": "Miniaplicação: Famílias de sistemas operativos"
 });
+
+Object.assign(globalThis.AccorTICLocales["pt"],{
+  "Famiglia del sistema operativo": "Família do sistema operativo",
+  "Desktop (tower)": "Desktop (torre)",
+  "Laptop": "Portátil",
+  "All-in-one": "All-in-one",
+  "Hardware diverso, stessa famiglia di SO desktop.": "Hardware diferente, mesma família de SO desktop.",
+  "Pensato per schermi ampi, finestre e attività di uso generale.": "Concebido para ecrãs maiores, janelas e tarefas gerais.",
+  "Smartphone": "Smartphone",
+  "Tablet": "Tablet",
+  "E-reader": "Leitor digital",
+  "Dispositivi portatili: touch, batteria e sensori.": "Dispositivos portáteis: toque, bateria e sensores.",
+  "Gli e-reader possono usare sistemi specializzati, spesso basati su Linux.": "Os leitores digitais podem usar sistemas especializados, frequentemente baseados em Linux.",
+  "Client": "Cliente",
+  "Rete": "Rede",
+  "Server": "Servidor",
+  "Richieste e risposte": "Pedidos e respostas",
+  "Un computer offre servizi ad altri computer attraverso la rete.": "Um computador fornece serviços a outros computadores através da rede.",
+  "Spesso senza monitor o interfaccia grafica: gestione da remoto.": "Muitas vezes sem monitor ou interface gráfica: gestão remota.",
+  "Centralina auto": "Centralina automóvel",
+  "Frigorifero": "Frigorífico",
+  "Controllo motore": "Controlo do motor",
+  "Controllo temperatura": "Controlo da temperatura",
+  "Sensori e attuatori": "Sensores e atuadores",
+  "Computer integrati in dispositivi per compiti specifici.": "Computadores integrados em dispositivos para tarefas específicas.",
+  "Una scheda Arduino Uno classica esegue normalmente firmware senza SO.": "Uma placa Arduino Uno clássica normalmente executa firmware sem SO."
+});

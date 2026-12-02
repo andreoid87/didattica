@@ -677,3 +677,30 @@ Object.assign(globalThis.AccorTICLocales["zh-Hans"],{
   "Libro: p. 61 · Esempi integrativi": "教材：第61页 · 补充示例",
   "Miniapp: Famiglie di sistemi operativi": "小应用：操作系统类别"
 });
+
+Object.assign(globalThis.AccorTICLocales["zh-Hans"],{
+  "Famiglia del sistema operativo": "操作系统类别",
+  "Desktop (tower)": "台式机（主机）",
+  "Laptop": "笔记本电脑",
+  "All-in-one": "一体机",
+  "Hardware diverso, stessa famiglia di SO desktop.": "硬件不同，桌面操作系统类别相同。",
+  "Pensato per schermi ampi, finestre e attività di uso generale.": "面向大屏幕、窗口和通用任务。",
+  "Smartphone": "智能手机",
+  "Tablet": "平板电脑",
+  "E-reader": "电子书阅读器",
+  "Dispositivi portatili: touch, batteria e sensori.": "便携设备：触控、电池和传感器。",
+  "Gli e-reader possono usare sistemi specializzati, spesso basati su Linux.": "电子书阅读器可使用专用系统，通常基于 Linux。",
+  "Client": "客户端",
+  "Rete": "网络",
+  "Server": "服务器",
+  "Richieste e risposte": "请求与响应",
+  "Un computer offre servizi ad altri computer attraverso la rete.": "计算机通过网络向其他计算机提供服务。",
+  "Spesso senza monitor o interfaccia grafica: gestione da remoto.": "通常没有显示器或图形界面：远程管理。",
+  "Centralina auto": "汽车电子控制单元",
+  "Frigorifero": "冰箱",
+  "Controllo motore": "发动机控制",
+  "Controllo temperatura": "温度控制",
+  "Sensori e attuatori": "传感器与执行器",
+  "Computer integrati in dispositivi per compiti specifici.": "嵌入设备中执行特定任务的计算机。",
+  "Una scheda Arduino Uno classica esegue normalmente firmware senza SO.": "经典 Arduino Uno 开发板通常运行固件而非操作系统。"
+});

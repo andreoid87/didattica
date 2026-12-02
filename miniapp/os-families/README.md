@@ -1,1 +1,1 @@
-Classificazione didattica delle quattro famiglie. Esempi non esclusivi, firmware non sempre equivalente a un SO. Stato locale, nessuna rete o telemetria; i18n condiviso. Layout 2 colonne, adattamento mobile.
+Classificazione visiva: selettore verticale compatto, illustrazioni SVG originali dei dispositivi, rete client-server, esempi embedded. Hardware desktop/laptop/all-in-one distinto dalla famiglia software. E-reader e server senza GUI non sono categorie assolute; Arduino Uno classico normalmente senza SO. Traduzioni statiche condivise, nessun accesso di rete applicativo.

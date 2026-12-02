@@ -677,3 +677,30 @@ Object.assign(globalThis.AccorTICLocales["en"],{
   "Libro: p. 61 · Esempi integrativi": "Textbook: p. 61 · Additional examples",
   "Miniapp: Famiglie di sistemi operativi": "Miniapp: Operating system families"
 });
+
+Object.assign(globalThis.AccorTICLocales["en"],{
+  "Famiglia del sistema operativo": "Operating system family",
+  "Desktop (tower)": "Desktop (tower)",
+  "Laptop": "Laptop",
+  "All-in-one": "All-in-one",
+  "Hardware diverso, stessa famiglia di SO desktop.": "Different hardware, same desktop OS family.",
+  "Pensato per schermi ampi, finestre e attività di uso generale.": "Designed for larger screens, windows and general-purpose tasks.",
+  "Smartphone": "Smartphone",
+  "Tablet": "Tablet",
+  "E-reader": "E-reader",
+  "Dispositivi portatili: touch, batteria e sensori.": "Portable devices: touch, battery and sensors.",
+  "Gli e-reader possono usare sistemi specializzati, spesso basati su Linux.": "E-readers may use specialised systems, often based on Linux.",
+  "Client": "Client",
+  "Rete": "Network",
+  "Server": "Server",
+  "Richieste e risposte": "Requests and responses",
+  "Un computer offre servizi ad altri computer attraverso la rete.": "A computer provides services to other computers over the network.",
+  "Spesso senza monitor o interfaccia grafica: gestione da remoto.": "Often without a monitor or graphical interface: remote management.",
+  "Centralina auto": "Car control unit",
+  "Frigorifero": "Refrigerator",
+  "Controllo motore": "Engine control",
+  "Controllo temperatura": "Temperature control",
+  "Sensori e attuatori": "Sensors and actuators",
+  "Computer integrati in dispositivi per compiti specifici.": "Computers built into devices for specific tasks.",
+  "Una scheda Arduino Uno classica esegue normalmente firmware senza SO.": "A classic Arduino Uno board normally runs firmware without an OS."
+});

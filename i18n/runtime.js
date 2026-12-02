@@ -10,7 +10,7 @@ function load(code){
  if(!owns(languages,code))return Promise.reject(Error('Unsupported locale'));
  if(code==='it'||registry[code])return Promise.resolve();
  if(!pending.has(code))pending.set(code,new Promise((resolve,reject)=>{
-  const s=document.createElement('script');s.src='/i18n/locales/'+code+'.js?v=20261202-4';
+  const s=document.createElement('script');s.src='/i18n/locales/'+code+'.js?v=20261202-5';
   s.onload=()=>registry[code]?resolve():reject(Error('Missing dictionary'));
   s.onerror=()=>reject(Error('Missing dictionary'));document.head.append(s);
  }).catch(e=>{pending.delete(code);throw e;}));
