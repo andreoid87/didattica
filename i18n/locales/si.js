@@ -380,3 +380,25 @@ Object.assign(globalThis.AccorTICLocales["si"],{
   "Estensioni e formati dei file": "ගොනු දිගු හා ආකෘති",
   "Operazioni sui file": "ගොනු ක්‍රියා"
 });
+
+Object.assign(globalThis.AccorTICLocales["si"],{
+  "ASCII e Unicode:": "ASCII හා Unicode:",
+  "HARDWARE": "දෘඩාංග",
+  "DESKTOP": "ඩෙස්ක්ටොප්",
+  "MOBILE": "ජංගම",
+  "SERVER": "සේවාදායක",
+  "EMBEDDED": "කාවැද්දූ",
+  "1 byte": "බයිට් 1",
+  "2 byte": "බයිට් 2",
+  "3 byte": "බයිට් 3",
+  "4 byte": "බයිට් 4",
+  "Precedente (←)": "පෙර (←)",
+  "Successiva (→)": "ඊළඟ (→)",
+  "Indice delle slide (G)": "විනිවිදක දර්ශකය (G)",
+  "Testo e fonti (N)": "පෙළ හා මූලාශ්‍ර (N)",
+  "Schermo intero (F)": "පූර්ණ තිරය (F)",
+  "Mostra il comando per uscire dallo schermo intero": "පූර්ණ තිරයෙන් පිටවීම පෙන්වන්න",
+  "Tocca per mostrare il comando di uscita": "පිටවීමේ බොත්තම පෙන්වීමට ස්පර්ශ කරන්න",
+  "Traduzione non disponibile": "පරිවර්තනය නොමැත",
+  "Miniapp non ancora tradotta": "යෙදුම තවම පරිවර්තනය කර නැත"
+});

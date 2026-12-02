@@ -380,3 +380,25 @@ Object.assign(globalThis.AccorTICLocales["ru"],{
   "Estensioni e formati dei file": "Расширения и форматы файлов",
   "Operazioni sui file": "Операции с файлами"
 });
+
+Object.assign(globalThis.AccorTICLocales["ru"],{
+  "ASCII e Unicode:": "ASCII и Unicode:",
+  "HARDWARE": "АППАРАТУРА",
+  "DESKTOP": "НАСТОЛЬНЫЕ",
+  "MOBILE": "МОБИЛЬНЫЕ",
+  "SERVER": "СЕРВЕРЫ",
+  "EMBEDDED": "ВСТРОЕННЫЕ",
+  "1 byte": "1 байт",
+  "2 byte": "2 байта",
+  "3 byte": "3 байта",
+  "4 byte": "4 байта",
+  "Precedente (←)": "Назад (←)",
+  "Successiva (→)": "Далее (→)",
+  "Indice delle slide (G)": "Указатель слайдов (G)",
+  "Testo e fonti (N)": "Текст и источники (N)",
+  "Schermo intero (F)": "Полный экран (F)",
+  "Mostra il comando per uscire dallo schermo intero": "Показать кнопку выхода из полного экрана",
+  "Tocca per mostrare il comando di uscita": "Нажмите, чтобы показать выход",
+  "Traduzione non disponibile": "Перевод недоступен",
+  "Miniapp non ancora tradotta": "Мини-приложение пока не переведено"
+});

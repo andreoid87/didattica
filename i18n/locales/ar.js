@@ -380,3 +380,25 @@ Object.assign(globalThis.AccorTICLocales["ar"],{
   "Estensioni e formati dei file": "امتدادات وتنسيقات الملفات",
   "Operazioni sui file": "عمليات الملفات"
 });
+
+Object.assign(globalThis.AccorTICLocales["ar"],{
+  "ASCII e Unicode:": "ASCII وUnicode:",
+  "HARDWARE": "الأجهزة",
+  "DESKTOP": "سطح المكتب",
+  "MOBILE": "محمول",
+  "SERVER": "خادم",
+  "EMBEDDED": "مضمن",
+  "1 byte": "1 بايت",
+  "2 byte": "2 بايت",
+  "3 byte": "3 بايت",
+  "4 byte": "4 بايت",
+  "Precedente (←)": "السابق (←)",
+  "Successiva (→)": "التالي (→)",
+  "Indice delle slide (G)": "فهرس الشرائح (G)",
+  "Testo e fonti (N)": "النص والمصادر (N)",
+  "Schermo intero (F)": "ملء الشاشة (F)",
+  "Mostra il comando per uscire dallo schermo intero": "إظهار زر الخروج من ملء الشاشة",
+  "Tocca per mostrare il comando di uscita": "المس لإظهار زر الخروج",
+  "Traduzione non disponibile": "الترجمة غير متاحة",
+  "Miniapp non ancora tradotta": "التطبيق المصغر لم يُترجم بعد"
+});

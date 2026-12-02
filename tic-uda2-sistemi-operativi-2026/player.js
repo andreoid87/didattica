@@ -358,3 +358,6 @@ for(const host of document.querySelectorAll('div[data-accortic-miniapp="v1"]')){
     if(event.key==='Tab'&&document.activeElement===expand&&event.shiftKey){event.preventDefault();expand.focus();}
   },true);
 }
+
+/* Native localization: shared trusted static runtime, no editorial scripts. */
+if(location.hostname==='edu.accordino.it'){const s=document.createElement('script');s.src='/i18n/runtime.js';document.head.append(s);}

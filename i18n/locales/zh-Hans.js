@@ -380,3 +380,25 @@ Object.assign(globalThis.AccorTICLocales["zh-Hans"],{
   "Estensioni e formati dei file": "文件扩展名与格式",
   "Operazioni sui file": "文件操作"
 });
+
+Object.assign(globalThis.AccorTICLocales["zh-Hans"],{
+  "ASCII e Unicode:": "ASCII 与 Unicode：",
+  "HARDWARE": "硬件",
+  "DESKTOP": "桌面",
+  "MOBILE": "移动",
+  "SERVER": "服务器",
+  "EMBEDDED": "嵌入式",
+  "1 byte": "1 字节",
+  "2 byte": "2 字节",
+  "3 byte": "3 字节",
+  "4 byte": "4 字节",
+  "Precedente (←)": "上一张（←）",
+  "Successiva (→)": "下一张（→）",
+  "Indice delle slide (G)": "幻灯片目录（G）",
+  "Testo e fonti (N)": "文本和来源（N）",
+  "Schermo intero (F)": "全屏（F）",
+  "Mostra il comando per uscire dallo schermo intero": "显示退出全屏按钮",
+  "Tocca per mostrare il comando di uscita": "轻触显示退出按钮",
+  "Traduzione non disponibile": "翻译不可用",
+  "Miniapp non ancora tradotta": "小应用尚未翻译"
+});

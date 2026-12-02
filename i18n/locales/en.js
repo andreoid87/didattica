@@ -380,3 +380,25 @@ Object.assign(globalThis.AccorTICLocales["en"],{
   "Estensioni e formati dei file": "File extensions and formats",
   "Operazioni sui file": "File operations"
 });
+
+Object.assign(globalThis.AccorTICLocales["en"],{
+  "ASCII e Unicode:": "ASCII and Unicode:",
+  "HARDWARE": "HARDWARE",
+  "DESKTOP": "DESKTOP",
+  "MOBILE": "MOBILE",
+  "SERVER": "SERVER",
+  "EMBEDDED": "EMBEDDED",
+  "1 byte": "1 byte",
+  "2 byte": "2 bytes",
+  "3 byte": "3 bytes",
+  "4 byte": "4 bytes",
+  "Precedente (←)": "Previous (←)",
+  "Successiva (→)": "Next (→)",
+  "Indice delle slide (G)": "Slide index (G)",
+  "Testo e fonti (N)": "Text and sources (N)",
+  "Schermo intero (F)": "Full screen (F)",
+  "Mostra il comando per uscire dallo schermo intero": "Show exit full-screen control",
+  "Tocca per mostrare il comando di uscita": "Tap to show exit control",
+  "Traduzione non disponibile": "Translation unavailable",
+  "Miniapp non ancora tradotta": "Miniapp not yet translated"
+});
