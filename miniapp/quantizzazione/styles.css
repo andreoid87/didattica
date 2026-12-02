@@ -156,3 +156,16 @@ th small{font-size:9px}table{font-size:11px}th,td{padding:3px 2px}
  .curve-controls label{min-height:36px}
  .storage{padding-inline:0}
 }
+
+/* Read the bottom calculation as a single operation; the results form a second group. */
+.operand,.operand.result{border:1px solid #d6e5e5;border-radius:8px;background:#fff;padding:7px 4px;justify-content:center;align-self:stretch}
+.operand.result{background:#e6f4f3;border-color:#a9d2d3}
+.operand.result strong{border-bottom:0;padding:0}
+.operator{align-self:center;margin:0}
+.durations>div{background:#fff;border:1px solid #d6e5e5;border-radius:8px;padding:7px 5px;align-self:stretch;min-width:0;justify-content:center}
+.durations>div:last-child{border:1px solid #a9d2d3;background:#e6f4f3}
+.durations strong{color:#007b8d}
+.duration-op{text-align:center}
+@media(min-width:850px){.storage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:12px}.formula{padding-right:0;gap:6px}.durations{padding-left:12px;gap:5px}}
+@media(min-width:681px) and (max-height:450px){.operand,.operand.result,.durations>div{padding:3px 2px;border-radius:5px}.storage{column-gap:6px}.formula,.durations{gap:3px}.durations{padding-left:6px}.operator{font-size:17px}.operand small{font-size:9px}.durations strong{font-size:12px}}
+@media(max-width:680px){.operand,.operand.result,.durations>div{padding:4px 2px}.formula,.durations{gap:3px}.operator{font-size:17px}}

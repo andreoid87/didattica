@@ -1,12 +1,12 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const REF=44100, RATE=4000, W=.01, N=40;
+const REF=44100, RATE=4000, W=.004, N=Math.round(RATE*W);
 const fmt=(n,d=0)=>{const s=n.toFixed(d).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(d?','+s[1]:'');};
 const flexfmt=n=>n.toLocaleString('it-IT',{maximumFractionDigits:4});
 const signed=n=>{const v=Number(n.toFixed(4));return (v>0?'+':v<0?'−':'')+fmt(Math.abs(v),4);};
 const AudioCtx=window.AudioContext||window.webkitAudioContext,OfflineCtx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
 const SYNTH='SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/8yjEAAAAA0gAAAAAGQYYE58EHfKU/ro/y///+H1OOF5QE/9Cw+oMSjhOEgsFYkAotFgqFIoFAA8PZ4T36xMpL5Ysf6bU/2T/8yjEOwd4AagxQxAAMT6NmK56f0bS1XT/bnv8//9wWAMFgkCIEgov5jn//iQwSCsJyIoAMBMRBIKbdqW//8HhYaA8LOPjcHD/8yjEWBf66u5fizgCQgHigJLGY1XYe3b//6tNQAeJls3I0u7ok86for2aNURtr2adT89b/j90cWuyKgwWQl5xr3ndA3g0K7n/8yjEMxUZkwpfylgCYGBMNEXSvTESeTD6LE9RcBo9z9X+SFTp15HSAiKv9fqzqpbLLbbGCGvqBcI1pKIqvy+B9o/Sk/JAWPz/8yjEGRHQ+vZYZhLKh+ueD8aaTPa/RCsBr63RGw0AgNp5dyHbZQBDKzPiTqGJkAIGJqECv6CIUJ//5Go38ONHj4awjOoIhKP/8yjEDA9g5tzIO9Ks6z8sdvROOUyQJrC0OQnrLMhi1aU06ZRVUThg2QGRMhTtZo9//5oDAIIi3/afOHBjlqo/2AQwAF9Qf3L/8yjECQ8A0uWMAhIAAk3ljPmpkGWvBPFDZKgAQFR0gEgGorkTXXZYVCohbID7cgn///HFTAha/+sMCI4FXgOS+moA0J4BgwD/8yjECA7Z9vmcEYSTwB5xKRNgnMAtYEaygH3C860cpLXrTDtUarfQpf////0dCDqopAwX//VndRTgwTR+9pDUtQoW0ApQAOL/8yjEBw4x5un+EYSQaC0US0DaKWVeQCaxoCSJobBqM7MF45gpWflb//////7OY6IZrpT6K6mZSYaSQ28lDqFnRAvwVgGTuk//8yjECQ3AxuGcCkQa6cLD77R5yj9RCXpE2qKpiwgqDNuqlbwEOsq44Us/1EyAoVbxwbKihUJO+oqLGF8AAEkCqAB/TFKN6dP/8yjEDQ4JvtXXSTgACgobmD80z5uy+Wtlit4hPPLjRBzShn//////+0oyuQMHNXpq6ntK/+Xni6rDzsGYGE5ATDY5pMb6cO//8yjEDw/5itQBj1ABPYngXIXYXIFgvBsDcZCeCgG8+BWC4NgcFUu3/////+eS+jEHohATu6Fhn9ZbfhwBEYawpYYcIaVYyQD/8yjECg/B0tABjFABHxHUFkHgLBoFyg+FYG0QY9BaBrCMdjIVCSF6IUl//////0KH+iEfzjUQ9yZuabmomaaiERdrb4Mn8ZH/8yjEBg4pjrgBj2gAZ/G7+JGFBISZn4bA4gWkOSOgw3CGCGI9IT4eX//////6RJD/6i8j/JqNz6DFBUFAV/iiTttAAeZme1X/8yjECApoedAfxhAAMcSp5mckiiwMFJGgEUFAToiDpYOlTu4O8r9f4ieJf/54tUxBTUVVVUxBTUUzLjEwMFVVVVVVVVVVVVX/8yjEGQAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVX/8yjEVAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVX/8yjEjwAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVX/8yjExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVX/8yjExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVX/8yjExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVX/8yjExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVX/8yjExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8yjExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8yjExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8yjExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
-const ROWS=[1,2,6,7];
+const ROWS=[1,4,7,12];
 let bits=16,mode='simple',voice=null,offset=0,selected=1,ctx=null,playing=null,token=0;
 if(window.parent!==window){document.documentElement.classList.add('embedded');addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();window.parent.postMessage({type:'accortic-miniapp-close-v1'},'*');}});}
 function error(msg){$('error').hidden=!msg;$('error').textContent=msg;}
@@ -17,7 +17,7 @@ function quantize(v,b=bits){return 2*encode(v,b)/(2**b-1)-1;}
 function sample(i){return valueAt(offset+i/RATE);}
 function displaySample(i){return quantize(sample(i));}
 // Lanczos windowed sinc: reconstruct from quantized samples, including neighbors beyond the viewport.
-// The display and playback use the same normalized filter. Limit to the modeled full-scale interval.
+// Used only for audio playback. The teaching graph uses zero-order hold.
 const RADIUS=24;
 function sinc(x){if(Math.abs(x)<1e-12)return 1;const a=Math.PI*x;return Math.sin(a)/a;}
 function weights(phase){const a=new Float64Array(2*RADIUS);let sum=0;for(let j=0;j<a.length;j++){const x=phase-(j-RADIUS+1);const v=Math.abs(x)<RADIUS?sinc(x)*sinc(x/RADIUS):0;a[j]=v;sum+=v;}for(let j=0;j<a.length;j++)a[j]/=sum;return a;}
@@ -35,21 +35,24 @@ const stride=guideStride(max,B-T);g.strokeStyle='rgba(0,123,141,0.12)';g.lineWid
 g.textAlign='right';g.textBaseline='middle';
 for(const k of ticks){g.strokeStyle='#d5e0e1';g.beginPath();g.moveTo(L,Y(k));g.lineTo(R,Y(k));g.stroke();g.fillStyle='#506776';g.fillText(fmt(k),L-5,Y(k));}
 g.strokeStyle='#9eb9be';g.beginPath();g.moveTo(L,T);g.lineTo(L,B);g.lineTo(R,B);g.stroke();
-g.fillStyle='#506776';g.textAlign='center';g.fillText('0',L,B+13);g.textAlign='right';g.fillText('10 ms',R,B+13);
-// The continuous reconstruction and actual discrete samples are separate layers.
+g.fillStyle='#506776';g.textAlign='center';g.fillText('0',L,B+13);g.textAlign='right';g.fillText(fmt(W*1000)+' ms',R,B+13);
+// Zero-order hold for the instructional graph: no smoothing, no intermediate levels.
 if($('showRebuilt').checked){
- const samples=Float64Array.from({length:N+2*RADIUS+2},(_,i)=>displaySample(i-RADIUS));
- const at=i=>samples[i+RADIUS];
- g.strokeStyle='#285bb0';g.lineWidth=1.8;g.lineJoin='round';g.setLineDash([5,3]);g.beginPath();
- const steps=Math.max(160,Math.ceil(R-L)*2);
- for(let i=0;i<=steps;i++){const p=N*i/steps,x=X(p),y=Y(index(reconstruct(at,p)));i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.setLineDash([]);
+ g.strokeStyle='#285bb0';g.lineWidth=2;g.lineJoin='miter';g.beginPath();
+ g.moveTo(X(0),Y(encode(sample(0))));
+ for(let i=0;i<N;i++){
+  const y=Y(encode(sample(i)));
+  g.lineTo(X(i+1),y);
+  if(i+1<N)g.lineTo(X(i+1),Y(encode(sample(i+1))));
+ }
+ g.stroke();
 }
 if($('showSamples').checked){
  const radius=Math.max(1.7,Math.min(3.4,(R-L)/N*.30));
  for(let i=0;i<N;i++){const x=X(i),y=Y(encode(sample(i)));g.fillStyle='#c73737';g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.fill();}
  if(ROWS.includes(selected)){const x=X(selected),y=Y(encode(sample(selected)));g.strokeStyle='#c73737';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(x,y);g.lineTo(x,B);g.stroke();g.setLineDash([]);g.fillStyle='#c73737';g.strokeStyle='#ffffff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,radius+2,0,Math.PI*2);g.fill();g.stroke();}
 }
-c.setAttribute('aria-label','Quantizzazione a '+bits+' bit. '+($('showSamples').checked?N+' campioni visibili. ':'Campioni nascosti. ')+($('showRebuilt').checked?'Ricostruzione visibile. ':'Ricostruzione nascosta. ')+'Indici da 0 a '+max+'; '+levels()+' livelli, pari a 2 elevato a '+bits+'.');
+c.setAttribute('aria-label','Quantizzazione a '+bits+' bit. '+($('showSamples').checked?N+' campioni visibili. ':'Campioni nascosti. ')+($('showRebuilt').checked?'Ricostruzione a gradini visibile. ':'Ricostruzione nascosta. ')+'Indici da 0 a '+max+'; '+levels()+' livelli, pari a 2 elevato a '+bits+'.');
 }
 function updateTable(){const tbody=$('rows');tbody.replaceChildren();for(const i of ROWS){const v=sample(i),k=encode(v),tr=document.createElement('tr');tr.tabIndex=0;tr.className=i===selected?'selected':'';tr.setAttribute('aria-label','Campione a '+fmt(i/RATE*1000,2)+' millisecondi');const cells=[signed(v),'→',fmt(k),'→',k.toString(2).padStart(bits,'0')];for(const value of cells){const td=document.createElement('td');td.textContent=value;tr.append(td);}const choose=()=>{selected=i;for(const [j,row] of Array.from(tbody.children).entries())row.classList.toggle('selected',ROWS[j]===i);graph();explain();};tr.onclick=choose;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};tbody.append(tr);}}
 function explain(){const v=sample(selected),e=Math.abs(v-quantize(v));$('explanation').textContent='Campione selezionato: '+signed(quantize(v))+' mm · errore '+(e>0&&e<.000005?'< 0,000005':fmt(e,5))+' mm';}
@@ -85,7 +88,7 @@ function setMode(which){mode=which;$('simple').setAttribute('aria-pressed',Strin
 async function choose(which){stopAudio();setMode(which);error('');const mine=++token;if(which==='real'&&!voice){try{const buf=await decode(Uint8Array.from(atob(SYNTH),x=>x.charCodeAt(0)).buffer);if(mine!==token)return;install(buf,'«Ciao» · voce sintetica');}catch(e){if(mine!==token)return;error('Carica un audio reale per ascoltarlo.');}}setOffset();}
 $('simple').onclick=()=>choose('simple');$('real').onclick=()=>choose('real');$('position').oninput=()=>{stopAudio();setOffset();};
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const mine=++token;try{if(f.size>15*1024*1024)throw Error('Scegli un file sotto 15 MB');const buf=await decode(await f.arrayBuffer());if(mine!==token)return;stopAudio();setMode('real');install(buf,'Audio locale');error('');}catch(e){error(e.message||'Audio non leggibile');}finally{$('file').value='';}};
-function syncAudio(){$('listen').textContent=playing?'■ Stop':'▶ Ascolta';$('listen').setAttribute('aria-label',playing?'Interrompi audio':'Ascolta il segnale ricostruito');}
+function syncAudio(){$('listen').textContent=playing?'■ Stop':'▶ Ascolta';$('listen').setAttribute('aria-label',playing?'Interrompi audio':'Ascolta il segnale quantizzato ricostruito');}
 function stopAudio(){if(playing){try{playing.stop();}catch{}playing=null;}syncAudio();}
 async function listen(){try{error('');if(mode==='real'&&!voice)throw Error('Carica prima una registrazione.');if(!AudioCtx)throw Error('Audio non supportato');if(!ctx)ctx=new AudioCtx();await ctx.resume();stopAudio();const dur=duration(),sr=ctx.sampleRate,n=Math.max(1,Math.floor(dur*sr)),buffer=ctx.createBuffer(1,n,sr),out=buffer.getChannelData(0);const samples=Float32Array.from({length:Math.ceil(dur*RATE)+2*RADIUS+2},(_,i)=>quantize(valueAt((i-RADIUS)/RATE)));const cache=new Map(),at=k=>samples[Math.max(0,Math.min(samples.length-1,k+RADIUS))];for(let i=0;i<n;i++){const p=i/sr*RATE;out[i]=.45*reconstruct(at,p,cache)*Math.min(1,i/(sr*.005),(n-1-i)/(sr*.008));}const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);playing=source;source.onended=()=>{if(playing===source){playing=null;syncAudio();}};source.start();syncAudio();}catch(e){error(e.message||'Riproduzione non disponibile');}}
 $('listen').onclick=()=>playing?stopAudio():listen();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();});$('showSamples').onchange=graph;$('showRebuilt').onchange=graph;new ResizeObserver(graph).observe($('graph'));render();
