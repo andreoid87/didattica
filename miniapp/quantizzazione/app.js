@@ -36,11 +36,20 @@ g.textAlign='right';g.textBaseline='middle';
 for(const k of ticks){g.strokeStyle='#d5e0e1';g.beginPath();g.moveTo(L,Y(k));g.lineTo(R,Y(k));g.stroke();g.fillStyle='#506776';g.fillText(fmt(k),L-5,Y(k));}
 g.strokeStyle='#9eb9be';g.beginPath();g.moveTo(L,T);g.lineTo(L,B);g.lineTo(R,B);g.stroke();
 g.fillStyle='#506776';g.textAlign='center';g.fillText('0',L,B+13);g.textAlign='right';g.fillText('10 ms',R,B+13);
-const samples=Float64Array.from({length:N+2*RADIUS+2},(_,i)=>displaySample(i-RADIUS));const at=i=>samples[i+RADIUS];
-g.strokeStyle='#007b8d';g.lineWidth=2.2;g.lineJoin='round';g.beginPath();const steps=Math.max(160,Math.ceil(R-L)*2);for(let i=0;i<=steps;i++){const p=N*i/steps,x=X(p),y=Y(index(reconstruct(at,p)));i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
-for(const i of ROWS){const active=i===selected;g.fillStyle=active?'#c73737':'#007b8d';g.beginPath();g.arc(X(i),Y(encode(sample(i))),active?4:2.5,0,Math.PI*2);g.fill();}
-if(ROWS.includes(selected)){g.strokeStyle='#c73737';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(X(selected),Y(encode(sample(selected))));g.lineTo(X(selected),B);g.stroke();g.setLineDash([]);}
-c.setAttribute('aria-label','Segnale ricostruito a '+bits+' bit, asse verticale: indici da 0 a '+max+'; '+levels()+' livelli, pari a 2 elevato a '+bits+'.');
+// The continuous reconstruction and actual discrete samples are separate layers.
+if($('showRebuilt').checked){
+ const samples=Float64Array.from({length:N+2*RADIUS+2},(_,i)=>displaySample(i-RADIUS));
+ const at=i=>samples[i+RADIUS];
+ g.strokeStyle='#285bb0';g.lineWidth=1.8;g.lineJoin='round';g.setLineDash([5,3]);g.beginPath();
+ const steps=Math.max(160,Math.ceil(R-L)*2);
+ for(let i=0;i<=steps;i++){const p=N*i/steps,x=X(p),y=Y(index(reconstruct(at,p)));i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.setLineDash([]);
+}
+if($('showSamples').checked){
+ const radius=Math.max(1.7,Math.min(3.4,(R-L)/N*.30));
+ for(let i=0;i<N;i++){const x=X(i),y=Y(encode(sample(i)));g.fillStyle='#c73737';g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.fill();}
+ if(ROWS.includes(selected)){const x=X(selected),y=Y(encode(sample(selected)));g.strokeStyle='#c73737';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(x,y);g.lineTo(x,B);g.stroke();g.setLineDash([]);g.fillStyle='#c73737';g.strokeStyle='#ffffff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,radius+2,0,Math.PI*2);g.fill();g.stroke();}
+}
+c.setAttribute('aria-label','Quantizzazione a '+bits+' bit. '+($('showSamples').checked?N+' campioni visibili. ':'Campioni nascosti. ')+($('showRebuilt').checked?'Ricostruzione visibile. ':'Ricostruzione nascosta. ')+'Indici da 0 a '+max+'; '+levels()+' livelli, pari a 2 elevato a '+bits+'.');
 }
 function updateTable(){const tbody=$('rows');tbody.replaceChildren();for(const i of ROWS){const v=sample(i),k=encode(v),tr=document.createElement('tr');tr.tabIndex=0;tr.className=i===selected?'selected':'';tr.setAttribute('aria-label','Campione a '+fmt(i/RATE*1000,2)+' millisecondi');const cells=[signed(v),'→',fmt(k),'→',k.toString(2).padStart(bits,'0')];for(const value of cells){const td=document.createElement('td');td.textContent=value;tr.append(td);}const choose=()=>{selected=i;for(const [j,row] of Array.from(tbody.children).entries())row.classList.toggle('selected',ROWS[j]===i);graph();explain();};tr.onclick=choose;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};tbody.append(tr);}}
 function explain(){const v=sample(selected),e=Math.abs(v-quantize(v));$('explanation').textContent='Campione selezionato: '+signed(quantize(v))+' mm · errore '+(e>0&&e<.000005?'< 0,000005':fmt(e,5))+' mm';}
@@ -79,4 +88,4 @@ $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const mine=
 function syncAudio(){$('listen').textContent=playing?'■ Stop':'▶ Ascolta';$('listen').setAttribute('aria-label',playing?'Interrompi audio':'Ascolta il segnale ricostruito');}
 function stopAudio(){if(playing){try{playing.stop();}catch{}playing=null;}syncAudio();}
 async function listen(){try{error('');if(mode==='real'&&!voice)throw Error('Carica prima una registrazione.');if(!AudioCtx)throw Error('Audio non supportato');if(!ctx)ctx=new AudioCtx();await ctx.resume();stopAudio();const dur=duration(),sr=ctx.sampleRate,n=Math.max(1,Math.floor(dur*sr)),buffer=ctx.createBuffer(1,n,sr),out=buffer.getChannelData(0);const samples=Float32Array.from({length:Math.ceil(dur*RATE)+2*RADIUS+2},(_,i)=>quantize(valueAt((i-RADIUS)/RATE)));const cache=new Map(),at=k=>samples[Math.max(0,Math.min(samples.length-1,k+RADIUS))];for(let i=0;i<n;i++){const p=i/sr*RATE;out[i]=.45*reconstruct(at,p,cache)*Math.min(1,i/(sr*.005),(n-1-i)/(sr*.008));}const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);playing=source;source.onended=()=>{if(playing===source){playing=null;syncAudio();}};source.start();syncAudio();}catch(e){error(e.message||'Riproduzione non disponibile');}}
-$('listen').onclick=()=>playing?stopAudio():listen();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();});new ResizeObserver(graph).observe($('graph'));render();
+$('listen').onclick=()=>playing?stopAudio():listen();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();});$('showSamples').onchange=graph;$('showRebuilt').onchange=graph;new ResizeObserver(graph).observe($('graph'));render();
