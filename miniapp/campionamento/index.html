@@ -1,8 +1,22 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Campionamento audio</title><link rel="stylesheet" href="./styles.css?asset=1"><script src="./app.js?asset=1" defer></script></head><body><main>
-<div class="top"><section><div class="label"><h2>FREQUENZA DI CAMPIONAMENTO</h2></div><div class="choices" id="rates" role="group" aria-label="Frequenza di campionamento"></div></section><section><div class="label"><h2>PROFONDITÀ</h2><span id="levels"></span></div><div class="choices" id="depths" role="group" aria-label="Profondità in bit"></div></section></div>
-<div class="flags"><label class="original"><input type="checkbox" id="original" checked>Suono originale</label><label class="digital"><input type="checkbox" id="digital" checked>Ricostruzione dai campioni</label></div>
-<svg id="plot" role="img" aria-label="Segnale sinusoidale e campioni quantizzati" xmlns="http://www.w3.org/2000/svg"></svg>
-<div class="scrub"><label for="sample">Campione</label><input id="sample" type="range" min="0" max="7" value="3" step="1"><output id="selected" for="sample"></output></div>
-<section class="calc" aria-label="Dimensione audio mono non compresso" aria-live="polite">
-<div class="term"><span>Campioni/sec.</span><strong id="rateVal"></strong></div><div class="op" aria-label="per">×</div><div class="term"><label for="duration">Secondi</label><select id="duration"><option>1</option><option selected>5</option><option>10</option><option>60</option></select></div><div class="op" aria-label="per">×</div><div class="term"><span>Bit/campione</span><strong id="bitVal"></strong></div><div class="op" aria-label="uguale">=</div><div class="term result"><span>Bit totali</span><strong id="totalBits"></strong></div><div class="op" aria-label="diviso otto">÷ 8</div><div class="term result"><span>Byte totali</span><strong id="totalBytes"></strong></div>
-</section><small class="foot">Audio mono non compresso · Finestra del grafico: 4 ms · Ricostruzione lineare</small></main></body></html>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Laboratorio di campionamento</title><link rel="stylesheet" href="styles.css?v=1"><script src="app.js?v=1" defer></script></head>
+<body><main>
+<header><h1>Laboratorio di campionamento</h1><p>Quante misure del suono raccogliamo ogni secondo?</p></header>
+<div class="controls"><div class="switch" role="group" aria-label="Tipo di segnale"><button id="simple" aria-pressed="true">Semplice</button><button id="real" aria-pressed="false">Reale</button></div><div class="rate"><label for="rate">Frequenza di campionamento <output id="hz"></output></label><input id="rate" type="range" min="0" max="6" step="1" value="2"><div class="ends"><span>1.000 Hz</span><span>44.100 Hz</span></div></div></div>
+<div class="voice" id="voice" hidden><span id="source">«Ciao» sintetico (provvisorio)</span><label class="file">Carica audio reale<input id="file" type="file" accept="audio/*"></label></div>
+<div class="workspace"><section class="plot">
+<div class="plot-head"><div><strong>Segnale nel tempo</strong><small>Finestra fissa di 10 ms</small></div><div class="legend"><span>Segnale</span><span>Campioni</span></div></div>
+<canvas id="graph" role="img" aria-label="Grafico del segnale e dei campioni acquisiti"></canvas>
+<div id="positionBox" hidden><label for="position">Esplora la registrazione <output id="positionText"></output></label><input id="position" type="range" min="0" max="1000" value="500"><canvas id="overview" role="img" aria-label="Forma d'onda dell'intera registrazione"></canvas></div>
+<div class="actions"><button id="play" class="primary">Avvia acquisizione</button><button id="reset">Azzera</button></div>
+<div class="audio"><button id="original">Ascolta originale</button><button id="sampled">Ascolta campionato</button><button id="stop" aria-label="Interrompi audio">Stop</button></div>
+</section>
+<section class="results"><div class="metrics"><div><small>Campioni acquisiti</small><strong id="count">0</strong></div><div><small>Intervallo Δt</small><strong id="period"></strong></div></div>
+<div class="table-head"><strong>Misure decimali</strong><small id="status">Pronto</small></div>
+<div class="table-scroll" id="scroll" tabindex="0" aria-label="Tabella scorrevole dei campioni"><table><thead><tr><th scope="col">N.</th><th scope="col">Tempo (ms)</th><th scope="col">Ampiezza</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Avvia l'acquisizione per osservare le misure.</p></div>
+<div class="takeaway">Più Hz → più campioni nello stesso tempo.</div></section></div>
+<footer><span>Animazione rallentata: 10 ms di segnale in 6 s. L'audio si ascolta alla velocità normale.</span> <details><summary>Note sul modello</summary><p>La curva vocale deriva da un audio già digitale, usato come riferimento. Il campionamento non modifica la profondità di bit. Per l'ascolto si ricostruisce il segnale con interpolazione lineare, senza filtro anti-alias, così sono udibili anche gli artefatti. La voce iniziale è sintetizzata con eSpeak; puoi sostituirla con un file reale, elaborato esclusivamente in memoria sul dispositivo.</p></details></footer>
+<p id="error" role="alert" hidden></p>
+</main></body></html>
