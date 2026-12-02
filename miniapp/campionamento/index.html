@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Laboratorio di campionamento</title><link rel="stylesheet" href="styles.css?v=1"><script src="app.js?v=1" defer></script></head>
+<title>Laboratorio di campionamento</title><link rel="stylesheet" href="styles.css?v=2"><script src="app.js?v=2" defer></script></head>
 <body><main>
 <header><h1>Laboratorio di campionamento</h1><p>Quante misure del suono raccogliamo ogni secondo?</p></header>
 <div class="controls"><div class="switch" role="group" aria-label="Tipo di segnale"><button id="simple" aria-pressed="true">Semplice</button><button id="real" aria-pressed="false">Reale</button></div><div class="rate"><label for="rate">Frequenza di campionamento <output id="hz"></output></label><input id="rate" type="range" min="0" max="6" step="1" value="2"><div class="ends"><span>1.000 Hz</span><span>44.100 Hz</span></div></div></div>
 <div class="voice" id="voice" hidden><span id="source">«Ciao» sintetico (provvisorio)</span><label class="file">Carica audio reale<input id="file" type="file" accept="audio/*"></label></div>
 <div class="workspace"><section class="plot">
-<div class="plot-head"><div><strong>Segnale nel tempo</strong><small>Finestra fissa di 10 ms</small></div><div class="legend"><span>Segnale</span><span>Campioni</span></div></div>
+<div class="plot-head"><div><strong>Segnale nel tempo</strong><small>Finestra fissa di 10 ms</small></div><div class="legend" role="group" aria-label="Curve visibili"><label class="curve original-curve"><input type="checkbox" id="showOriginal" checked> Originale</label><label class="curve rebuilt-curve"><input type="checkbox" id="showRebuilt" checked> Ricostruita</label><span class="sample-key">Campioni</span></div></div>
 <canvas id="graph" role="img" aria-label="Grafico del segnale e dei campioni acquisiti"></canvas>
 <div id="positionBox" hidden><label for="position">Esplora la registrazione <output id="positionText"></output></label><input id="position" type="range" min="0" max="1000" value="500"><canvas id="overview" role="img" aria-label="Forma d'onda dell'intera registrazione"></canvas></div>
 <div class="actions"><button id="play" class="primary">Avvia acquisizione</button><button id="reset">Azzera</button></div>
