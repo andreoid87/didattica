@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Laboratorio di campionamento</title><link rel="stylesheet" href="styles.css?v=7"><script src="app.js?v=7" defer></script></head>
+<title>Laboratorio di campionamento</title><link rel="stylesheet" href="styles.css?v=7"><script src="/i18n/runtime.js?v=3" defer></script><script src="app.js?v=7" defer></script></head>
 <body><main>
 <header><h1>Laboratorio di campionamento</h1><p>Misuriamo lo spostamento della membrana rispetto all'equilibrio.</p></header>
 <div class="controls"><div class="switch" role="group" aria-label="Tipo di segnale"><button id="simple" aria-pressed="true">Semplice</button><button id="real" aria-pressed="false">Reale</button></div><div class="rate"><label for="rate">Frequenza di campionamento <output id="hz"></output></label><input id="rate" type="range" min="0" max="6" step="1" value="2"><div class="ends"><span>1.000 Hz</span><span>44.100 Hz</span></div></div><div class="period"><small>Un campione ogni</small><strong id="period"></strong></div><label class="file" title="Scegli una registrazione dal dispositivo">Carica audio reale<input id="file" type="file" accept="audio/*" aria-label="Carica audio reale"></label></div>

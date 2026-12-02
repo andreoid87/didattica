@@ -360,4 +360,4 @@ for(const host of document.querySelectorAll('div[data-accortic-miniapp="v1"]')){
 }
 
 /* Native localization: shared trusted static runtime, no editorial scripts. */
-if(location.hostname==='edu.accordino.it'){const s=document.createElement('script');s.src='/i18n/runtime.js?v=2';document.head.append(s);}
+if(location.hostname==='edu.accordino.it'){const s=document.createElement('script');s.src='/i18n/runtime.js?v=3';document.head.append(s);}
