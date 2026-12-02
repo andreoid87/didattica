@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const REF=44100, RATE=4000, W=.01, N=40;
-const fmt=(n,d=0)=>n.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt=(n,d=0)=>{const s=n.toFixed(d).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(d?','+s[1]:'');};
 const flexfmt=n=>n.toLocaleString('it-IT',{maximumFractionDigits:4});
 const signed=n=>{const v=Number(n.toFixed(4));return (v>0?'+':v<0?'−':'')+fmt(Math.abs(v),4);};
 const AudioCtx=window.AudioContext||window.webkitAudioContext,OfflineCtx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
@@ -16,23 +16,28 @@ function encode(v,b=bits){const max=2**b-1;return Math.max(0,Math.min(max,Math.r
 function quantize(v,b=bits){return 2*encode(v,b)/(2**b-1)-1;}
 function sample(i){return valueAt(offset+i/RATE);}
 function displaySample(i){return quantize(sample(i));}
-// Monotonic cubic interpolation through the quantized samples, without overshoot.
-function reconstruct(at,p){const i=Math.floor(p),t=p-i,a=at(i),b=at(i+1),d=b-a;const slope=(x,y)=>x*y>0?2*x*y/(x+y):0;const m0=slope(a-at(i-1),d),m1=slope(d,at(i+2)-b);return (2*t*t*t-3*t*t+1)*a+(t*t*t-2*t*t+t)*m0+(-2*t*t*t+3*t*t)*b+(t*t*t-t*t)*m1;}
+// Lanczos windowed sinc: reconstruct from quantized samples, including neighbors beyond the viewport.
+// The display and playback use the same normalized filter. Limit to the modeled full-scale interval.
+const RADIUS=24;
+function sinc(x){if(Math.abs(x)<1e-12)return 1;const a=Math.PI*x;return Math.sin(a)/a;}
+function weights(phase){const a=new Float64Array(2*RADIUS);let sum=0;for(let j=0;j<a.length;j++){const x=phase-(j-RADIUS+1);const v=Math.abs(x)<RADIUS?sinc(x)*sinc(x/RADIUS):0;a[j]=v;sum+=v;}for(let j=0;j<a.length;j++)a[j]/=sum;return a;}
+function reconstruct(at,p,cache){let k=Math.floor(p),phase=p-k;if(phase<1e-10)return at(k);if(1-phase<1e-10)return at(k+1);let a;if(cache){const key=Math.round(phase*4096);if(key===4096)return at(k+1);if(key===0)return at(k);a=cache.get(key);if(!a){a=weights(key/4096);cache.set(key,a);}}else a=weights(phase);let v=0;for(let j=0;j<a.length;j++)v+=a[j]*at(k+j-RADIUS+1);return Math.max(-1,Math.min(1,v));}
+function guideStride(max,height){const budget=Math.max(2,Math.floor(height/5));return Math.max(1,2**Math.ceil(Math.log2(Math.max(1,max/budget))));}
 function graph(){
 const c=$('graph'),r=c.getBoundingClientRect();if(r.width<10||r.height<10)return;
 const dpr=Math.min(devicePixelRatio||1,2),w=r.width,h=r.height,cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}
 const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
 const max=levels()-1,L=bits>12?56:bits>8?42:30,R=w-10,T=22,B=h-22;if(B<=T||R<=L)return;
 const X=i=>L+i/N*(R-L),Y=k=>B-k/max*(B-T),index=v=>(v+1)*max/2;
-g.font=(h<125?'10':'12')+'px Arial';g.lineWidth=1;g.textAlign='left';g.textBaseline='top';g.fillStyle='#506776';g.fillText('Indice del livello',0,1);
+g.font=(h<125?'10':'12')+'px Arial';g.lineWidth=1;g.textAlign='left';g.textBaseline='top';g.fillStyle='#506776';g.fillText('Indice del livello (0 – '+fmt(max)+')',0,1);
 const tickCount=Math.max(2,Math.floor((B-T)/22));const ticks=max<=tickCount?Array.from({length:max+1},(_,i)=>i):[...new Set(Array.from({length:Math.min(tickCount,4)+1},(_,i)=>Math.round(i*max/Math.min(tickCount,4))))];
-if(bits<=4){for(let k=0;k<=max;k++){g.strokeStyle='#e2eaea';g.beginPath();g.moveTo(L,Y(k));g.lineTo(R,Y(k));g.stroke();}}
+const stride=guideStride(max,B-T);g.strokeStyle='rgba(0,123,141,0.12)';g.lineWidth=.8;g.beginPath();for(let k=0;k<=max;k+=stride){g.moveTo(L,Y(k));g.lineTo(R,Y(k));}if(max%stride){g.moveTo(L,Y(max));g.lineTo(R,Y(max));}g.stroke();$('guideNote').textContent=stride===1?'Tutti i 2'+String.fromCharCode(...String(bits).split('').map(x=>[8304,185,178,179,8308,8309,8310,8311,8312,8313][Number(x)]))+' livelli':'Guide: 1 ogni '+fmt(stride)+' livelli';
 g.textAlign='right';g.textBaseline='middle';
 for(const k of ticks){g.strokeStyle='#d5e0e1';g.beginPath();g.moveTo(L,Y(k));g.lineTo(R,Y(k));g.stroke();g.fillStyle='#506776';g.fillText(fmt(k),L-5,Y(k));}
 g.strokeStyle='#9eb9be';g.beginPath();g.moveTo(L,T);g.lineTo(L,B);g.lineTo(R,B);g.stroke();
 g.fillStyle='#506776';g.textAlign='center';g.fillText('0',L,B+13);g.textAlign='right';g.fillText('10 ms',R,B+13);
-const at=i=>displaySample(Math.max(0,Math.min(N-1,i)));
-g.strokeStyle='#007b8d';g.lineWidth=2.2;g.lineJoin='round';g.beginPath();const steps=Math.max(160,Math.ceil(R-L)*2);for(let i=0;i<=steps;i++){const p=(N-1)*i/steps,x=X(p),y=Y(index(reconstruct(at,p)));i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
+const samples=Float64Array.from({length:N+2*RADIUS+2},(_,i)=>displaySample(i-RADIUS));const at=i=>samples[i+RADIUS];
+g.strokeStyle='#007b8d';g.lineWidth=2.2;g.lineJoin='round';g.beginPath();const steps=Math.max(160,Math.ceil(R-L)*2);for(let i=0;i<=steps;i++){const p=N*i/steps,x=X(p),y=Y(index(reconstruct(at,p)));i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
 for(const i of ROWS){const active=i===selected;g.fillStyle=active?'#c73737':'#007b8d';g.beginPath();g.arc(X(i),Y(encode(sample(i))),active?4:2.5,0,Math.PI*2);g.fill();}
 if(ROWS.includes(selected)){g.strokeStyle='#c73737';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(X(selected),Y(encode(sample(selected))));g.lineTo(X(selected),B);g.stroke();g.setLineDash([]);}
 c.setAttribute('aria-label','Segnale ricostruito a '+bits+' bit, asse verticale: indici da 0 a '+max+'; '+levels()+' livelli, pari a 2 elevato a '+bits+'.');
@@ -73,5 +78,5 @@ $('simple').onclick=()=>choose('simple');$('real').onclick=()=>choose('real');$(
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const mine=++token;try{if(f.size>15*1024*1024)throw Error('Scegli un file sotto 15 MB');const buf=await decode(await f.arrayBuffer());if(mine!==token)return;stopAudio();setMode('real');install(buf,'Audio locale');error('');}catch(e){error(e.message||'Audio non leggibile');}finally{$('file').value='';}};
 function syncAudio(){$('listen').textContent=playing?'■ Stop':'▶ Ascolta';$('listen').setAttribute('aria-label',playing?'Interrompi audio':'Ascolta il segnale ricostruito');}
 function stopAudio(){if(playing){try{playing.stop();}catch{}playing=null;}syncAudio();}
-async function listen(){try{error('');if(mode==='real'&&!voice)throw Error('Carica prima una registrazione.');if(!AudioCtx)throw Error('Audio non supportato');if(!ctx)ctx=new AudioCtx();await ctx.resume();stopAudio();const dur=duration(),sr=ctx.sampleRate,n=Math.max(1,Math.floor(dur*sr)),buffer=ctx.createBuffer(1,n,sr),out=buffer.getChannelData(0);const samples=Float32Array.from({length:Math.ceil(dur*RATE)},(_,i)=>quantize(valueAt(i/RATE)));for(let i=0;i<n;i++){const p=i/sr*RATE;out[i]=.45*reconstruct(k=>samples[Math.max(0,Math.min(samples.length-1,k))],Math.min(samples.length-1,p))*Math.min(1,i/(sr*.005),(n-1-i)/(sr*.008));}const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);playing=source;source.onended=()=>{if(playing===source){playing=null;syncAudio();}};source.start();syncAudio();}catch(e){error(e.message||'Riproduzione non disponibile');}}
+async function listen(){try{error('');if(mode==='real'&&!voice)throw Error('Carica prima una registrazione.');if(!AudioCtx)throw Error('Audio non supportato');if(!ctx)ctx=new AudioCtx();await ctx.resume();stopAudio();const dur=duration(),sr=ctx.sampleRate,n=Math.max(1,Math.floor(dur*sr)),buffer=ctx.createBuffer(1,n,sr),out=buffer.getChannelData(0);const samples=Float32Array.from({length:Math.ceil(dur*RATE)+2*RADIUS+2},(_,i)=>quantize(valueAt((i-RADIUS)/RATE)));const cache=new Map(),at=k=>samples[Math.max(0,Math.min(samples.length-1,k+RADIUS))];for(let i=0;i<n;i++){const p=i/sr*RATE;out[i]=.45*reconstruct(at,p,cache)*Math.min(1,i/(sr*.005),(n-1-i)/(sr*.008));}const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);playing=source;source.onended=()=>{if(playing===source){playing=null;syncAudio();}};source.start();syncAudio();}catch(e){error(e.message||'Riproduzione non disponibile');}}
 $('listen').onclick=()=>playing?stopAudio():listen();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();});new ResizeObserver(graph).observe($('graph'));render();
