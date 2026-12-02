@@ -1,0 +1,7 @@
+'use strict';
+const families=[["desktop","DESKTOP","PC e portatili","Windows · macOS · Ubuntu",["Gestire file e programmi","Usare finestre, tastiera e mouse","Gestire più applicazioni"]],["mobile","MOBILE","Smartphone e tablet","Android · iOS",["Interagire con lo schermo touch","Gestire batteria e sensori","Controllare permessi e notifiche"]],["server","SERVER","Computer che offrono servizi","Linux · Windows Server",["Offrire servizi in rete","Gestire richieste di più utenti","Garantire continuità del servizio"]],["embedded","EMBEDDED","Router · stampanti · auto","Embedded Linux · FreeRTOS",["Controllare una funzione specifica","Leggere sensori e pilotare attuatori","Operare con risorse limitate"]]];
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('[data-family]')];
+let selected='desktop';
+function render(){const row=families.find(x=>x[0]===selected);if(!row)return;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.family===selected));const button=buttons.find(b=>b.dataset.family===selected);$('symbol').replaceChildren(button.querySelector('svg').cloneNode(true));$('family').textContent=row[1];$('systems').textContent=row[3];$('functions').replaceChildren(...row[4].map(text=>{const el=document.createElement('li');el.textContent=text;return el;}));$('firmware').hidden=selected!=='embedded';globalThis.AccorTICI18n?.localize(document.querySelector('.detail'));}
+for(const button of buttons)button.addEventListener('click',()=>{selected=button.dataset.family;render();});render();

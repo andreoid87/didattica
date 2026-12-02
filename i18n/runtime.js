@@ -10,7 +10,7 @@ function load(code){
  if(!owns(languages,code))return Promise.reject(Error('Unsupported locale'));
  if(code==='it'||registry[code])return Promise.resolve();
  if(!pending.has(code))pending.set(code,new Promise((resolve,reject)=>{
-  const s=document.createElement('script');s.src='/i18n/locales/'+code+'.js?v=20261202-3';
+  const s=document.createElement('script');s.src='/i18n/locales/'+code+'.js?v=20261202-4';
   s.onload=()=>registry[code]?resolve():reject(Error('Missing dictionary'));
   s.onerror=()=>reject(Error('Missing dictionary'));document.head.append(s);
  }).catch(e=>{pending.delete(code);throw e;}));
@@ -105,7 +105,7 @@ if(isChild){
 if(!document.querySelector('.player-controls'))return;
 const decks=new Set(['tic-uda2-rappresentazione-informazioni-2026','tic-uda2-sistemi-operativi-2026']);
 if(!decks.has(location.pathname.split('/').filter(Boolean)[0]))return;
-const translatedMiniapps=new Set(['quantizzazione','ascii','pixel-rgb','risoluzione','profondita-colore','dimensione-immagine','bitmap-vettoriale','suono','campionamento','video','jpeg','argb','os-resources']);
+const translatedMiniapps=new Set(['quantizzazione','ascii','pixel-rgb','risoluzione','profondita-colore','dimensione-immagine','bitmap-vettoriale','suono','campionamento','video','jpeg','argb','os-resources','os-families']);
 function miniappSlug(frame){try{const u=new URL(frame.src);return u.hostname==='edu.accordino.it'&&u.pathname.startsWith('/miniapp/')?u.pathname.split('/')[2]:'';}catch{return '';}}
 const controls=document.querySelector('.player-controls'),select=document.createElement('select');
 select.className='player-language';select.setAttribute('aria-label','Lingua');select.title='Lingua';

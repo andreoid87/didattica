@@ -656,3 +656,24 @@ Object.assign(globalThis.AccorTICLocales["zh-Hans"],{
   "Il sistema coordina le applicazioni attive. Prova ad avviarne altre.": "系统协调运行中的应用，试着启动更多应用。",
   "{n} campioni acquisiti su {total} in 10 millisecondi, frequenza {rate} hertz": "10 毫秒内已采样 {n}/{total}，频率 {rate} Hz"
 });
+
+Object.assign(globalThis.AccorTICLocales["zh-Hans"],{
+  "Famiglie di sistemi operativi": "操作系统类别",
+  "Scegli un dispositivo": "选择设备",
+  "Esempi di sistemi operativi": "操作系统示例",
+  "Funzioni caratteristiche": "典型功能",
+  "Gestire file e programmi": "管理文件和程序",
+  "Usare finestre, tastiera e mouse": "使用窗口、键盘和鼠标",
+  "Gestire più applicazioni": "管理多个应用",
+  "Interagire con lo schermo touch": "使用触摸屏交互",
+  "Gestire batteria e sensori": "管理电池和传感器",
+  "Controllare permessi e notifiche": "管理权限和通知",
+  "Offrire servizi in rete": "提供网络服务",
+  "Gestire richieste di più utenti": "处理多个用户的请求",
+  "Garantire continuità del servizio": "保持服务可用性",
+  "Controllare una funzione specifica": "控制特定功能",
+  "Leggere sensori e pilotare attuatori": "读取传感器并控制执行器",
+  "Operare con risorse limitate": "在有限资源下运行",
+  "Libro: p. 61 · Esempi integrativi": "教材：第61页 · 补充示例",
+  "Miniapp: Famiglie di sistemi operativi": "小应用：操作系统类别"
+});

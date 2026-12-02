@@ -656,3 +656,24 @@ Object.assign(globalThis.AccorTICLocales["en"],{
   "Il sistema coordina le applicazioni attive. Prova ad avviarne altre.": "The system coordinates active applications. Try starting more.",
   "{n} campioni acquisiti su {total} in 10 millisecondi, frequenza {rate} hertz": "{n} of {total} samples acquired in 10 milliseconds, rate {rate} Hz"
 });
+
+Object.assign(globalThis.AccorTICLocales["en"],{
+  "Famiglie di sistemi operativi": "Operating system families",
+  "Scegli un dispositivo": "Choose a device",
+  "Esempi di sistemi operativi": "Example operating systems",
+  "Funzioni caratteristiche": "Typical functions",
+  "Gestire file e programmi": "Manage files and programs",
+  "Usare finestre, tastiera e mouse": "Use windows, keyboard and mouse",
+  "Gestire più applicazioni": "Manage multiple apps",
+  "Interagire con lo schermo touch": "Interact with the touchscreen",
+  "Gestire batteria e sensori": "Manage battery and sensors",
+  "Controllare permessi e notifiche": "Manage permissions and notifications",
+  "Offrire servizi in rete": "Provide network services",
+  "Gestire richieste di più utenti": "Handle multiple users' requests",
+  "Garantire continuità del servizio": "Maintain service availability",
+  "Controllare una funzione specifica": "Control a specific function",
+  "Leggere sensori e pilotare attuatori": "Read sensors and drive actuators",
+  "Operare con risorse limitate": "Operate with limited resources",
+  "Libro: p. 61 · Esempi integrativi": "Textbook: p. 61 · Additional examples",
+  "Miniapp: Famiglie di sistemi operativi": "Miniapp: Operating system families"
+});

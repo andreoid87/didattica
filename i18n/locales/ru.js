@@ -656,3 +656,24 @@ Object.assign(globalThis.AccorTICLocales["ru"],{
   "Il sistema coordina le applicazioni attive. Prova ad avviarne altre.": "ОС координирует активные приложения. Попробуй запустить ещё.",
   "{n} campioni acquisiti su {total} in 10 millisecondi, frequenza {rate} hertz": "Получено {n} из {total} отсчётов за 10 мс, частота {rate} Гц"
 });
+
+Object.assign(globalThis.AccorTICLocales["ru"],{
+  "Famiglie di sistemi operativi": "Семейства операционных систем",
+  "Scegli un dispositivo": "Выбери устройство",
+  "Esempi di sistemi operativi": "Примеры операционных систем",
+  "Funzioni caratteristiche": "Характерные функции",
+  "Gestire file e programmi": "Управление файлами и программами",
+  "Usare finestre, tastiera e mouse": "Работа с окнами, клавиатурой и мышью",
+  "Gestire più applicazioni": "Управление несколькими приложениями",
+  "Interagire con lo schermo touch": "Работа с сенсорным экраном",
+  "Gestire batteria e sensori": "Управление батареей и датчиками",
+  "Controllare permessi e notifiche": "Управление разрешениями и уведомлениями",
+  "Offrire servizi in rete": "Предоставление сетевых услуг",
+  "Gestire richieste di più utenti": "Обработка запросов нескольких пользователей",
+  "Garantire continuità del servizio": "Поддержание доступности сервиса",
+  "Controllare una funzione specifica": "Управление конкретной функцией",
+  "Leggere sensori e pilotare attuatori": "Чтение датчиков и управление исполнительными устройствами",
+  "Operare con risorse limitate": "Работа с ограниченными ресурсами",
+  "Libro: p. 61 · Esempi integrativi": "Учебник: с. 61 · Дополнительные примеры",
+  "Miniapp: Famiglie di sistemi operativi": "Мини-приложение: семейства операционных систем"
+});

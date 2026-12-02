@@ -656,3 +656,24 @@ Object.assign(globalThis.AccorTICLocales["ar"],{
   "Il sistema coordina le applicazioni attive. Prova ad avviarne altre.": "ينسق النظام التطبيقات النشطة. جرّب تشغيل تطبيقات أخرى.",
   "{n} campioni acquisiti su {total} in 10 millisecondi, frequenza {rate} hertz": "أُخذت {n} من {total} عينة خلال 10 مللي ثانية، بتردد {rate} هرتز"
 });
+
+Object.assign(globalThis.AccorTICLocales["ar"],{
+  "Famiglie di sistemi operativi": "فئات أنظمة التشغيل",
+  "Scegli un dispositivo": "اختر جهازًا",
+  "Esempi di sistemi operativi": "أمثلة لأنظمة التشغيل",
+  "Funzioni caratteristiche": "الوظائف المميزة",
+  "Gestire file e programmi": "إدارة الملفات والبرامج",
+  "Usare finestre, tastiera e mouse": "استخدام النوافذ ولوحة المفاتيح والفأرة",
+  "Gestire più applicazioni": "إدارة عدة تطبيقات",
+  "Interagire con lo schermo touch": "التفاعل مع شاشة اللمس",
+  "Gestire batteria e sensori": "إدارة البطارية والمستشعرات",
+  "Controllare permessi e notifiche": "إدارة الأذونات والإشعارات",
+  "Offrire servizi in rete": "تقديم خدمات الشبكة",
+  "Gestire richieste di più utenti": "إدارة طلبات عدة مستخدمين",
+  "Garantire continuità del servizio": "الحفاظ على استمرارية الخدمة",
+  "Controllare una funzione specifica": "التحكم في وظيفة محددة",
+  "Leggere sensori e pilotare attuatori": "قراءة المستشعرات وتشغيل المشغلات",
+  "Operare con risorse limitate": "العمل بموارد محدودة",
+  "Libro: p. 61 · Esempi integrativi": "الكتاب: ص 61 · أمثلة إضافية",
+  "Miniapp: Famiglie di sistemi operativi": "تطبيق مصغر: فئات أنظمة التشغيل"
+});

@@ -656,3 +656,24 @@ Object.assign(globalThis.AccorTICLocales["si"],{
   "Il sistema coordina le applicazioni attive. Prova ad avviarne altre.": "පද්ධතිය සක්‍රිය යෙදුම් සම්බන්ධීකරණය කරයි. තවත් යෙදුම් අරඹන්න.",
   "{n} campioni acquisiti su {total} in 10 millisecondi, frequenza {rate} hertz": "මිලි තත්පර 10 කදී නියැදි {total} න් {n}, සංඛ්‍යාතය {rate} Hz"
 });
+
+Object.assign(globalThis.AccorTICLocales["si"],{
+  "Famiglie di sistemi operativi": "මෙහෙයුම් පද්ධති වර්ග",
+  "Scegli un dispositivo": "උපාංගයක් තෝරන්න",
+  "Esempi di sistemi operativi": "මෙහෙයුම් පද්ධති උදාහරණ",
+  "Funzioni caratteristiche": "ප්‍රධාන කාර්යයන්",
+  "Gestire file e programmi": "ගොනු හා වැඩසටහන් කළමනාකරණය",
+  "Usare finestre, tastiera e mouse": "කවුළු, යතුරුපුවරුව හා මූසිකය භාවිතය",
+  "Gestire più applicazioni": "යෙදුම් කිහිපයක් කළමනාකරණය",
+  "Interagire con lo schermo touch": "ස්පර්ශ තිරය භාවිතය",
+  "Gestire batteria e sensori": "බැටරිය හා සංවේදක පාලනය",
+  "Controllare permessi e notifiche": "අවසර හා දැනුම්දීම් පාලනය",
+  "Offrire servizi in rete": "ජාල සේවා සැපයීම",
+  "Gestire richieste di più utenti": "පරිශීලකයන් කිහිපදෙනෙකුගේ ඉල්ලීම් පාලනය",
+  "Garantire continuità del servizio": "සේවා අඛණ්ඩතාව පවත්වා ගැනීම",
+  "Controllare una funzione specifica": "විශේෂිත කාර්යයක් පාලනය",
+  "Leggere sensori e pilotare attuatori": "සංවේදක කියවා ක්‍රියාකාරක පාලනය",
+  "Operare con risorse limitate": "සීමිත සම්පත් සමඟ ක්‍රියා කිරීම",
+  "Libro: p. 61 · Esempi integrativi": "පොත: පිටුව 61 · අමතර උදාහරණ",
+  "Miniapp: Famiglie di sistemi operativi": "කුඩා යෙදුම: මෙහෙයුම් පද්ධති වර්ග"
+});

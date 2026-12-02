@@ -1,0 +1,1 @@
+Classificazione didattica delle quattro famiglie. Esempi non esclusivi, firmware non sempre equivalente a un SO. Stato locale, nessuna rete o telemetria; i18n condiviso. Layout 2 colonne, adattamento mobile.

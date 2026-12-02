@@ -656,3 +656,24 @@ Object.assign(globalThis.AccorTICLocales["pt"],{
   "Il sistema coordina le applicazioni attive. Prova ad avviarne altre.": "O sistema coordena as aplicações ativas. Experimenta iniciar outras.",
   "{n} campioni acquisiti su {total} in 10 millisecondi, frequenza {rate} hertz": "{n} de {total} amostras em 10 milissegundos, frequência {rate} Hz"
 });
+
+Object.assign(globalThis.AccorTICLocales["pt"],{
+  "Famiglie di sistemi operativi": "Famílias de sistemas operativos",
+  "Scegli un dispositivo": "Escolhe um dispositivo",
+  "Esempi di sistemi operativi": "Exemplos de sistemas operativos",
+  "Funzioni caratteristiche": "Funções características",
+  "Gestire file e programmi": "Gerir ficheiros e programas",
+  "Usare finestre, tastiera e mouse": "Usar janelas, teclado e rato",
+  "Gestire più applicazioni": "Gerir várias aplicações",
+  "Interagire con lo schermo touch": "Interagir com o ecrã tátil",
+  "Gestire batteria e sensori": "Gerir bateria e sensores",
+  "Controllare permessi e notifiche": "Gerir permissões e notificações",
+  "Offrire servizi in rete": "Fornecer serviços de rede",
+  "Gestire richieste di più utenti": "Gerir pedidos de vários utilizadores",
+  "Garantire continuità del servizio": "Manter a disponibilidade do serviço",
+  "Controllare una funzione specifica": "Controlar uma função específica",
+  "Leggere sensori e pilotare attuatori": "Ler sensores e comandar atuadores",
+  "Operare con risorse limitate": "Operar com recursos limitados",
+  "Libro: p. 61 · Esempi integrativi": "Livro: p. 61 · Exemplos adicionais",
+  "Miniapp: Famiglie di sistemi operativi": "Miniaplicação: Famílias de sistemas operativos"
+});
