@@ -1,0 +1,2 @@
+# Quantizzazione e codifica
+Frequenza fissa 4.000 Hz, stessa sinusoide a 440 Hz, stessa voce sintetica di campionamento e caricamento audio locale. Profondità 2–16 bit. Indice senza segno del livello uniforme su ±1 mm; non rappresentazione PCM con segno. Grafico e ascolto ricostruiti con interpolazione lineare, prima e dopo l'arrotondamento. Quattro campioni selezionabili. Dimensioni audio mono teoriche con bit impacchettati (1 kB = 1000 B, 1 MB = 1000000 B). Nessuna rete o telemetria.

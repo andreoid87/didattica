@@ -1,0 +1,18 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Quantizzazione e codifica</title><link rel="stylesheet" href="styles.css?v=1"><script src="app.js?v=1" defer></script></head><body><main>
+<header><h1>Quantizzazione e codifica</h1><p>Dalle misure della membrana ai bit.</p></header>
+<div class="controls"><div class="switch" role="group" aria-label="Tipo di segnale"><button id="simple" aria-pressed="true">Semplice</button><button id="real" aria-pressed="false">Reale</button></div><div class="depth"><label for="bits">Profondità di bit <output id="bitValue">4 bit</output></label><input id="bits" type="range" min="2" max="16" step="1" value="4"><div class="ends"><span>2 bit</span><span>16 bit</span></div></div><div class="level-count"><small>Livelli disponibili</small><strong id="levels">16</strong></div><label class="file">Carica audio reale<input id="file" type="file" accept="audio/*" aria-label="Carica audio reale"></label></div>
+<div class="workspace"><section class="plot">
+<div class="section-head"><strong>Segnale ricostruito</strong><small>4.000 Hz · 10 ms</small></div>
+<canvas id="graph" role="img" aria-label="Segnale ricostruito dai campioni"></canvas>
+<div id="positionBox" hidden><label for="position"><span id="source">«Ciao» · voce sintetica</span><output id="positionText"></output></label><input id="position" type="range" min="0" max="1000" value="500"></div>
+<div class="actions"><button id="round" class="primary" aria-pressed="false">Arrotonda</button><button id="listen" aria-label="Ascolta il segnale ricostruito">Ascolta</button><button id="stop" aria-label="Interrompi audio">Stop</button></div>
+</section>
+<section class="conversion"><div class="section-head"><strong>Dalla misura al codice</strong><small id="state">Prima della quantizzazione</small></div>
+<div class="table-wrap" tabindex="0" aria-label="Quattro campioni di esempio"><table><thead><tr><th>Misura <small>mm</small></th><th aria-label="passaggio">→</th><th>Intero <small>indice del livello</small></th><th aria-label="passaggio">→</th><th>Binario <small id="codeBits">4 bit</small></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="explanation" id="explanation">Arrotonda le misure ai livelli disponibili, poi codifica ciascun livello in binario.</div></section></div>
+<section class="storage"><div class="section-head"><strong>Quanto spazio occupa l'audio?</strong><small>Mono · non compresso</small></div>
+<div class="formula" aria-label="Calcolo dei byte al secondo"><div class="operand"><small>Campioni al secondo</small><strong>4.000</strong></div><span class="operator">×</span><div class="operand"><small>Bit per campione</small><strong id="formulaBits">4</strong></div><span class="operator">÷</span><div class="operand"><small>Bit in un byte</small><strong>8</strong></div><span class="operator">=</span><div class="operand result"><small>Byte al secondo</small><strong id="bps">2.000</strong></div></div>
+<div class="durations"><div><small>1 secondo</small><strong id="sec"></strong></div><div><small>1 minuto</small><strong id="minute"></strong></div><div><small>1 ora</small><strong id="hour"></strong></div></div></section>
+<footer>Modello didattico ±1 mm. Codici interi da 0 a 2ⁿ−1; dimensioni teoriche con bit impacchettati, senza intestazioni.</footer>
+<p id="error" role="alert" hidden></p>
+</main></body></html>
