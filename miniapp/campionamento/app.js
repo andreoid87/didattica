@@ -36,11 +36,42 @@ $('rate').oninput=setRate;
 $('showOriginal').onchange=graph;$('showRebuilt').onchange=graph;
 function setOffset(){offset=mode==='real'?Math.max(0,duration()-W)*Number($('position').value)/1000:0;$('positionText').textContent=fmt(offset*1000,1)+' ms';preview();}
 function decode(bytes){if(!OfflineCtx)throw Error('Decodifica audio non disponibile');return new OfflineCtx(1,1,REF).decodeAudioData(bytes);}
-function install(buf,source){const len=Math.min(buf.length,REF*3);if(len<REF*W)throw Error('Audio troppo breve');voice=new Float32Array(len);for(let ch=0;ch<buf.numberOfChannels;ch++){const data=buf.getChannelData(ch);for(let i=0;i<len;i++)voice[i]+=data[i]/buf.numberOfChannels;}let peak=0;for(const x of voice)peak=Math.max(peak,Math.abs(x));if(peak>.0001)for(let i=0;i<voice.length;i++)voice[i]*=.9/peak;
-$('source').textContent=source;let best=0,bestPower=0;for(let i=0;i+441<len;i+=441){let p=0;for(let j=i;j<i+441;j++)p+=voice[j]**2;if(p>bestPower){best=i;bestPower=p;}}$('position').value=String(Math.round(best/Math.max(1,len-441)*1000));if(mode==='real')setOffset();}
-async function choose(which){stopAudio();mode=which;$('simple').setAttribute('aria-pressed',String(which==='simple'));$('real').setAttribute('aria-pressed',String(which==='real'));$('voice').hidden=which==='simple';$('positionBox').hidden=which==='simple';error('');if(which==='real'&&!voice){const token=++loadToken;try{const bytes=Uint8Array.from(atob(SYNTH),x=>x.charCodeAt(0)).buffer;const buf=await decode(bytes);if(token!==loadToken)return;install(buf,'«Ciao» sintetico · eSpeak (provvisorio)');}catch(e){if(token!==loadToken)return;error('Voce dimostrativa non disponibile. Carica un file audio reale.');}}setOffset();}
+// Trim leading/trailing silence with 5 ms RMS blocks, retaining 20 ms margins.
+// Keep the full audible utterance, including quiet consonants and internal pauses.
+function trimVoice(data){
+  const block=Math.round(REF*.005), pad=Math.round(REF*.02);
+  let maxPower=0;const powers=[];
+  for(let i=0;i<data.length;i+=block){
+    let p=0;const end=Math.min(data.length,i+block);
+    for(let j=i;j<end;j++)p+=data[j]*data[j];
+    p/=end-i;powers.push(p);maxPower=Math.max(maxPower,p);
+  }
+  if(maxPower<1e-10)return data;
+  const threshold=maxPower*.0004;
+  let first=powers.findIndex(p=>p>=threshold),last=powers.length-1;
+  while(last>first&&powers[last]<threshold)last--;
+  return data.slice(Math.max(0,first*block-pad),Math.min(data.length,(last+1)*block+pad));
+}
+function strongestWindow(data){
+  const window=Math.round(REF*W),step=Math.max(1,Math.floor(window/4));
+  let best=0,bestPower=-1;
+  for(let i=0;i+window<=data.length;i+=step){let p=0;for(let j=i;j<i+window;j++)p+=data[j]*data[j];if(p>bestPower){best=i;bestPower=p;}}
+  return best;
+}
+function install(buf,source){
+  const len=Math.min(buf.length,REF*3);if(len<REF*W)throw Error('Audio troppo breve');
+  const data=new Float32Array(len);
+  for(let ch=0;ch<buf.numberOfChannels;ch++){const samples=buf.getChannelData(ch);for(let i=0;i<len;i++)data[i]+=samples[i]/buf.numberOfChannels;}
+  const cropped=trimVoice(data);voice=cropped.length>=REF*W?cropped:data;
+  let peak=0;for(const x of voice)peak=Math.max(peak,Math.abs(x));
+  if(peak>.0001)for(let i=0;i<voice.length;i++)voice[i]*=.9/peak;
+  $('source').textContent=source;
+  $('position').value=String(Math.round(strongestWindow(voice)/Math.max(1,voice.length-Math.round(REF*W))*1000));
+  if(mode==='real')setOffset();
+}
+async function choose(which){stopAudio();mode=which;$('simple').setAttribute('aria-pressed',String(which==='simple'));$('real').setAttribute('aria-pressed',String(which==='real'));$('positionBox').hidden=which==='simple';error('');if(which==='real'&&!voice){const token=++loadToken;try{const bytes=Uint8Array.from(atob(SYNTH),x=>x.charCodeAt(0)).buffer;const buf=await decode(bytes);if(token!==loadToken)return;install(buf,'«Ciao» · voce sintetica');}catch(e){if(token!==loadToken)return;error('Voce dimostrativa non disponibile. Carica un file audio reale.');}}setOffset();}
 $('simple').onclick=()=>choose('simple');$('real').onclick=()=>choose('real');$('position').oninput=setOffset;
-$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const token=++loadToken;try{if(f.size>15*1024*1024)throw Error('Scegli un file sotto 15 MB');const buf=await decode(await f.arrayBuffer());if(token!==loadToken)return;install(buf,'Audio locale · primi 3 s al massimo');error('');}catch(e){error(e.message||'Audio non leggibile');}finally{$('file').value='';}};
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const token=++loadToken;try{if(f.size>15*1024*1024)throw Error('Scegli un file sotto 15 MB');const buf=await decode(await f.arrayBuffer());if(token!==loadToken)return;stopAudio();mode='real';$('simple').setAttribute('aria-pressed','false');$('real').setAttribute('aria-pressed','true');$('positionBox').hidden=false;install(buf,'Audio locale');error('');}catch(e){error(e.message||'Audio non leggibile');}finally{$('file').value='';}};
 function stopAudio(){if(playing){try{playing.stop();}catch{}playing=null;}}
 async function listen(sampled){try{error('');if(mode==='real'&&!voice)throw Error('Carica prima una registrazione.');if(!AudioCtx)throw Error('Riproduzione audio non supportata');if(!ctx)ctx=new AudioCtx();await ctx.resume();stopAudio();const dur=duration(),sr=ctx.sampleRate,n=Math.max(1,Math.floor(dur*sr)),buffer=ctx.createBuffer(1,n,sr),out=buffer.getChannelData(0);const fs=rate;const N=Math.ceil(dur*fs),data=sampled?Float32Array.from({length:N},(_,i)=>valueAt(i/fs)):null;for(let i=0;i<n;i++){const t=i/sr;if(sampled){const p=t*fs,k=Math.min(N-1,Math.floor(p)),a=p-k;out[i]=data[k]*(1-a)+data[Math.min(N-1,k+1)]*a;}else out[i]=valueAt(t);out[i]*=.45*Math.min(1,i/(sr*.005),(n-1-i)/(sr*.008));}const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);playing=source;source.onended=()=>{if(playing===source)playing=null;};source.start();}catch(e){error(e.message||'Riproduzione non disponibile');}}
 $('original').onclick=()=>listen(false);$('sampled').onclick=()=>listen(true);$('stop').onclick=stopAudio;
