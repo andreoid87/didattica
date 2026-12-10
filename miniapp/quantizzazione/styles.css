@@ -191,3 +191,9 @@ th small{font-size:9px}table{font-size:11px}th,td{padding:3px 2px}
  .sampling,.depth{flex:1 1 100%;order:3}
  .level-count{order:4;flex:1}
 }
+
+/* Quantization: prioritize the waveform, retain all four conversion rows. */
+.original-key{display:inline-flex;align-items:center;gap:4px;color:#506776;font-size:clamp(10px,1vw,15px);font-weight:700;white-space:nowrap}.original-key i{width:18px;border-top:2px dashed #697b80;flex:none}
+@media(min-width:681px){.workspace{grid-template-columns:minmax(0,64fr) minmax(0,36fr)}.plot{padding-inline:9px}.conversion{padding-inline:7px}.conversion th:nth-child(1){width:25%}.conversion th:nth-child(2),.conversion th:nth-child(4){width:4%}.conversion th:nth-child(3){width:19%}.conversion th:nth-child(5){width:48%}.conversion td:last-child{font-size:clamp(9px,1.05vw,16px)}.conversion th,.conversion td{padding-inline:1px}}
+@media(min-width:681px) and (max-height:450px){.plot,.conversion{padding-block:4px;gap:2px}.original-key{font-size:10px}.original-key i{width:12px}.curve-controls{gap:4px}.graph-foot .actions button{min-height:20px;padding-block:0}.storage{gap:2px;padding-block:3px 0}.operand,.operand.result,.durations>div{padding-block:2px}.conversion thead th,.conversion tbody td{padding-block:1px}.conversion .explanation{padding-top:2px}.conversion td:last-child{font-size:10px}}
+@media(max-width:680px){#graph{height:clamp(200px,38dvh,360px)}}
