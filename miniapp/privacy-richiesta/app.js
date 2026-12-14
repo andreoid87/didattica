@@ -1,0 +1,3 @@
+'use strict';const $=id=>document.getElementById(id);
+$('sendRequest').onclick=()=>{$('serverData').innerHTML='<p class="mono">GET /video<br>IP: 192.0.2.14<br>Browser: esempio</p><p>Il sito può registrare la visita e rispondere con la pagina.</p>';$('requestFeedback').textContent='Sono dati di connessione, non il contenuto delle foto o delle chat. Indirizzo IP fittizio.'};
+addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==='accortic-miniapp-focus-v1'){document.querySelector('button')?.focus({preventScroll:true})}});addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window)parent.postMessage({type:'accortic-miniapp-close-v1'},location.origin)});

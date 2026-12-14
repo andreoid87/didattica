@@ -1,0 +1,3 @@
+'use strict';const $=id=>document.getElementById(id);
+$('ad').onclick=()=>{$('adOut').textContent='Annuncio: controller in promozione. L’inserzionista spera di vendere, la piattaforma guadagna dalla pubblicità.'};$('scam').onclick=()=>{$('scamOut').textContent='Esempio inventato: “Controller gratis!” Un falso premio può cercare di farti cedere informazioni. Verifica sempre sul sito ufficiale.'};
+addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==='accortic-miniapp-focus-v1'){document.querySelector('button')?.focus({preventScroll:true})}});addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window)parent.postMessage({type:'accortic-miniapp-close-v1'},location.origin)});
